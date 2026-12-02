@@ -1,221 +1,195 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { animate } from 'framer-motion';
-import ParticleWave from './ParticleWave';
+import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, ArrowDown } from 'lucide-react';
 
-/* ── CountUp using framer-motion animate ── */
-const CountUp = ({ end, duration = 2000, suffix = '' }) => {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          const controls = animate(0, end, {
-            duration: duration / 1000,
-            ease: 'easeOut',
-            onUpdate: (v) => setCount(Math.round(v)),
-          });
-          observer.disconnect();
-          return () => controls.stop();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [end, duration]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
-};
-
-class ParticleErrorBoundary extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false };
-  }
-
-  static getDerivedStateFromError(error) {
-    return { hasError: true };
-  }
-
-  componentDidCatch(error, errorInfo) {
-    console.error("ParticleWave rendering failed:", error, errorInfo);
-  }
-
-  render() {
-    if (this.state.hasError) {
-      // Sleek backup gradient background in case WebGL is blocked
-      return (
-        <div 
-          style={{ 
-            position: 'absolute', 
-            top: 0, 
-            left: 0, 
-            width: '100%', 
-            height: '100%', 
-            zIndex: -2, 
-            background: 'linear-gradient(135deg, #09090b 0%, #1e0900 100%)',
-            pointerEvents: 'none'
-          }} 
-        />
-      );
-    }
-    return this.props.children;
-  }
-}
+const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 
 const Hero = () => {
+  const prefersReduced = useReducedMotion();
+
   return (
     <section
       id="hero"
+      className="band-dark hero-section"
       style={{
-        minHeight: '100vh',
+        minHeight: '100svh',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'center',
-        padding: '0',
-        background: 'transparent',
+        justifyContent: 'space-between',
+        paddingTop: 'clamp(5.5rem, 6.2vw, 6.75rem)',
+        paddingBottom: 'clamp(2.25rem, 3.8vw, 3.5rem)',
         position: 'relative',
-        overflow: 'hidden',
-        textAlign: 'center',
-        isolation: 'isolate',
       }}
     >
-      {/* Interactive 3D Particle Wave Background */}
-      <ParticleErrorBoundary>
-        <ParticleWave />
-      </ParticleErrorBoundary>
-
-    {/* Ambient aura */}
-    <div
-      className="reveal stagger-1 floating-bg"
-      style={{
-        position: 'absolute', top: '50%', left: '50%',
-        transform: 'translate(-50%, -50%)',
-        width: '700px', height: '700px',
-        background: 'radial-gradient(circle, rgba(255,77,0,0.08) 0%, rgba(255,140,0,0.03) 40%, transparent 70%)',
-        borderRadius: '50%', filter: 'blur(20px)',
-        zIndex: -1, pointerEvents: 'none',
-        animation: 'orb-float-3 20s ease-in-out infinite',
-      }}
-    />
-
-    {/* Top-right coord marker */}
-    <div className="reveal" style={{ position: 'absolute', top: '40px', right: '40px', opacity: 0.2, color: '#ffffff', fontSize: '0.6rem', letterSpacing: '0.2em', pointerEvents: 'none', textAlign: 'right' }}>
-      <svg width="60" height="60" viewBox="0 0 60 60" fill="none" style={{ marginLeft: 'auto' }}>
-        <path d="M30 0V60M0 30H60" stroke="currentColor" strokeWidth="0.5" />
-        <circle cx="30" cy="30" r="2" fill="currentColor" />
-      </svg>
-      <div style={{ marginTop: '10px', fontFamily: 'monospace' }}>COORD // 25.31° N, 82.97° E</div>
-    </div>
-
-    {/* Bottom-left system marker */}
-    <div className="reveal" style={{ position: 'absolute', bottom: '60px', left: '40px', opacity: 0.2, color: '#ffffff', fontSize: '0.6rem', pointerEvents: 'none', textAlign: 'left' }}>
-      <svg width="100" height="20" viewBox="0 0 100 20" fill="none">
-        {[...Array(20)].map((_, i) => (
-          <rect key={i} x={i * 5} y="0" width="1" height={i % 5 === 0 ? '20' : '10'} fill="currentColor" />
-        ))}
-      </svg>
-      <div style={{ marginTop: '10px', fontFamily: 'monospace', letterSpacing: '0.1em' }}>ENZO_SYSTEM_CORE_V.04</div>
-    </div>
-
-    <div className="container hero-container" style={{ paddingTop: '80px' }}>
-
-      {/* ── MAIN HEADING — AI added correctly ── */}
-      <h1
-        className="reveal stagger-2 hero-main-title"
-        style={{
-          fontFamily: "'Inter', sans-serif",
-          fontSize: 'clamp(1.2rem, 5vw, 6rem)', /* Scaled down minimum to guarantee 2-line fit on tiny screens */
-          fontWeight: 900,
-          lineHeight: 1.1,
-          letterSpacing: '-0.04em',
-          color: '#ffffff',
-          margin: '0 auto 2.5rem',
-          maxWidth: '1400px', // Increased width to prevent 3rd line
-        }}
-      >
-        <span style={{ whiteSpace: 'nowrap' }}>Building Scalable Brands</span> <br />
-        <span style={{ whiteSpace: 'nowrap', display: 'inline-block', marginTop: '0.2rem' }}>
-          with{' '}
-          <span
-            style={{
-              background: 'linear-gradient(135deg, #ff2200 0%, #ff4d00 50%, #ff8c00 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
-          >
-            AI &amp; Creative Strategy.
-          </span>
-        </span>
-      </h1>
-
-      {/* Sub text + CTAs */}
       <div
-        className="reveal stagger-3"
+        className="container hero-inner"
         style={{
-          display: 'flex', flexDirection: 'column', alignItems: 'center',
-          gap: '3rem', paddingBottom: '5rem',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.15)',
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          gap: 'clamp(1.75rem, 3.5vw, 3rem)',
         }}
       >
-        <p style={{ fontSize: '1.2rem', color: '#ffffff', lineHeight: 1.7, maxWidth: '600px', fontWeight: 400 }}>
-          The leading AI-powered creative performance agency scaling brands across{' '}
-          <b>Gonda</b>, <b>Ayodhya</b>, <b>Varanasi (Banaras)</b>, and <b>Delhi NCR</b>.
-          We turn ad spend into measurable profit. Stop guessing. Start scaling.
-        </p>
-        <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <button className="btn-primary" onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
-            Get a Free Audit ↗
-          </button>
-          <button
-            className="btn-ghost"
+        {/* Top Editorial Masthead Meta */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '0.5rem 1rem',
+            paddingBottom: '1.15rem',
+            borderBottom: '1px solid var(--obsidian-rule)',
+          }}
+        >
+          <span className="eyebrow">Creative Performance Agency</span>
+          <span className="eyebrow">Varanasi · Gonda · Ayodhya · Delhi NCR</span>
+        </motion.div>
+
+        {/* Centerpiece Masked Line-by-Line Editorial Headline */}
+        <div className="hero-headline-wrap" style={{ marginBlock: 'auto', paddingBlock: 'clamp(1rem, 2.5vw, 2.25rem)' }}>
+          <h1
+            className="hero-h1"
             style={{
-              color: '#ffffff',
-              borderColor: 'rgba(255, 255, 255, 0.3)',
-              background: 'rgba(255, 255, 255, 0.08)',
+              fontFamily: 'var(--font-display)',
+              fontSize: 'clamp(3.25rem, 1.35rem + 6.4vw, 7.6rem)',
+              fontWeight: 500,
+              lineHeight: 0.94,
+              letterSpacing: '-0.038em',
+              color: 'var(--ink-light)',
+              margin: 0,
+              maxWidth: '14ch',
             }}
-            onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
           >
-            See Our Results
-          </button>
+            <span style={{ display: 'block', overflow: 'hidden', paddingBottom: '0.06em' }}>
+              <motion.span
+                style={{ display: 'block' }}
+                initial={prefersReduced ? false : { y: '105%' }}
+                animate={{ y: '0%' }}
+                transition={{ duration: 0.72, ease: EASE_EDITORIAL }}
+              >
+                We build brands
+              </motion.span>
+            </span>
+            <span style={{ display: 'block', overflow: 'hidden', paddingBottom: '0.08em' }}>
+              <motion.span
+                style={{ display: 'block' }}
+                initial={prefersReduced ? false : { y: '105%' }}
+                animate={{ y: '0%' }}
+                transition={{ duration: 0.72, delay: 0.09, ease: EASE_EDITORIAL }}
+              >
+                that{' '}
+                <span className="serif-italic text-accent" style={{ fontSize: '1.08em' }}>
+                  outperform.
+                </span>
+              </motion.span>
+            </span>
+          </h1>
         </div>
+
+        {/* Bottom Architectural Footer Bar of Hero */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.18, ease: EASE_EDITORIAL }}
+          className="hero-bottom-bar"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'minmax(0, 1.45fr) minmax(0, 1fr) auto',
+            gap: 'clamp(1.25rem, 3vw, 3rem)',
+            alignItems: 'end',
+            paddingTop: '1.5rem',
+            borderTop: '1px solid var(--obsidian-rule)',
+          }}
+        >
+          <p
+            style={{
+              margin: 0,
+              fontSize: 'clamp(1rem, 0.94rem + 0.25vw, 1.15rem)',
+              color: 'var(--ink-light-muted)',
+              lineHeight: 1.6,
+              maxWidth: '46ch',
+            }}
+          >
+            Strategy, film, brand identity, and tracked Meta &amp; Google campaigns engineered to turn attention into compounding revenue.
+          </p>
+
+          <div
+            className="hero-meta-stats"
+            style={{
+              display: 'flex',
+              gap: 'clamp(1.25rem, 2.5vw, 2.5rem)',
+              flexWrap: 'wrap',
+            }}
+          >
+            {[
+              { val: '50+', label: 'Brands' },
+              { val: '3×', label: 'Avg ROI' },
+              { val: '04', label: 'Hubs' },
+            ].map((s) => (
+              <div key={s.label}>
+                <div
+                  className="tabular-nums"
+                  style={{
+                    fontFamily: 'var(--font-serif)',
+                    fontSize: 'clamp(1.75rem, 2.4vw, 2.35rem)',
+                    lineHeight: 1,
+                    color: 'var(--ink-light)',
+                  }}
+                >
+                  {s.val}
+                </div>
+                <div className="eyebrow" style={{ marginTop: '0.3rem', fontSize: '0.72rem' }}>
+                  {s.label}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Book a Free Audit
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="link-underline"
+              onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Selected Work
+              <ArrowDown size={15} aria-hidden="true" />
+            </button>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Stats row */}
-      <div
-        className="reveal stagger-4 hero-stats-row"
-        style={{ display: 'flex', gap: '6rem', padding: '4rem 0', flexWrap: 'wrap', justifyContent: 'center' }}
-      >
-        {[
-          { end: 50,  suffix: '+', label: 'Clients Served' },
-          { end: 3,   suffix: '×', label: 'Avg ROI Delivered' },
-          { end: 4,   suffix: '',  label: 'Cities Active' },
-          { end: 3,   suffix: '+', label: 'Years in Market' },
-        ].map((s) => (
-          <div key={s.label}>
-            <div style={{
-              fontFamily: "'Inter', sans-serif",
-              fontSize: 'clamp(2.5rem, 5vw, 4rem)',
-              fontWeight: 900, lineHeight: 1,
-              letterSpacing: '-0.04em',
-              background: 'linear-gradient(135deg, #ff4d00, #ff8c00)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}>
-              <CountUp end={s.end} suffix={s.suffix} />
-            </div>
-            <div style={{ fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#ffffff', marginTop: '0.4rem' }}>
-              {s.label}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+      <style>{`
+        @media (max-width: 980px) {
+          .hero-bottom-bar {
+            grid-template-columns: 1fr !important;
+            gap: 1.45rem !important;
+          }
+        }
+        @media (max-width: 640px) {
+          .hero-section {
+            padding-top: 5.25rem !important;
+            padding-bottom: 2.5rem !important;
+          }
+          .hero-h1 {
+            font-size: clamp(3.35rem, 13vw, 4.35rem) !important;
+            line-height: 0.96 !important;
+          }
+        }
+      `}</style>
+    </section>
   );
 };
 

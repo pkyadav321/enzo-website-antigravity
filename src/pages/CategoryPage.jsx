@@ -5,40 +5,46 @@ import { portfolioCategories } from '../data/portfolio';
 const CategoryPage = () => {
   const { category } = useParams();
   const navigate = useNavigate();
-  
-  useEffect(() => { window.scrollTo(0, 0); }, [category]);
+  const current = portfolioCategories.find((c) => c.id === category);
 
-  const current = portfolioCategories.find(c => c.id === category);
-  
   useEffect(() => {
-    if (!current) {
-      navigate('/work');
-    }
+    if (!current) navigate('/gallery', { replace: true });
   }, [current, navigate]);
 
   if (!current) return null;
 
   return (
-    <main style={{ paddingTop: '100px', minHeight: '100vh', padding: '120px 2rem 80px' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        <Link to="/work" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#9ca3af', marginBottom: '2.5rem', fontSize: '0.9rem', fontWeight: 600 }}>
-          ← Back to Portfolio
-        </Link>
-        <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 900, marginBottom: '0.75rem' }}>
-          {current.name}
-        </h2>
-        <p style={{ color: '#9ca3af', marginBottom: '3rem' }}>Explore our complete collection of {current.name.toLowerCase()} projects.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
-          {current.images.map((img, i) => (
-            <div key={i} className="glass-card" style={{ padding: 0, overflow: 'hidden', borderRadius: '12px' }}>
-              <img src={img} alt={`${current.name} ${i + 1}`} style={{ width: '100%', height: '280px', objectFit: 'cover' }} />
-            </div>
-          ))}
+    <div className="sub-page">
+      <section className="section-standard">
+        <div className="container">
+          <Link to="/gallery" className="back-link" style={{ marginTop: 0 }}>
+            ← Back to Work Archive
+          </Link>
+          <span className="section-label">Portfolio Category</span>
+          <h1 className="page-title">{current.name}</h1>
+          <p className="page-description" style={{ marginBottom: '2.5rem' }}>
+            Uncropped showcase of our {current.name.toLowerCase()} deliverables.
+          </p>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '1.25rem' }}>
+            {current.images.map((img, i) => (
+              <div key={img} className="card" style={{ padding: '0.5rem', overflow: 'hidden', backgroundColor: '#09090B', aspectRatio: '4 / 5' }}>
+                <img
+                  src={img}
+                  alt={`${current.name} ${i + 1}`}
+                  width="560"
+                  height="700"
+                  loading="lazy"
+                  decoding="async"
+                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                />
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-    </main>
+      </section>
+    </div>
   );
 };
 
 export default CategoryPage;
-

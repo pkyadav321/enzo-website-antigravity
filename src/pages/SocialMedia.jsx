@@ -10,7 +10,7 @@ const SocialMedia = () => {
   }, []);
 
   return (
-    <main className="sub-page">
+    <div className="sub-page">
       {/* Hero Section */}
       <section className="about-hero">
         <div className="container">
@@ -87,7 +87,7 @@ const SocialMedia = () => {
           <div className="values-grid">
             {[
               { title: 'Instagram & Facebook', desc: 'Visual storytelling and community building through viral content and optimized Meta ad strategies.' },
-              { title: 'Short-Form Video', desc: 'High-production Reels and TikToks designed to capture maximum attention in the first 3 seconds.' },
+              { title: 'Short-Form Video', desc: 'High-production Instagram Reels and YouTube Shorts designed to capture attention in the first 1.5 seconds.' },
               { title: 'Brand Identity', desc: 'Defining a unique voice and aesthetic that separates your brand from the digital noise.' }
             ].map((v, i) => (
               <div key={i} className={`reveal stagger-${i+1} value-item`}>
@@ -101,11 +101,8 @@ const SocialMedia = () => {
 
       <ClientLogos />
       <Testimonials />
-      
-      <div id="contact">
-        <Contact />
-      </div>
-    </main>
+      <Contact />
+    </div>
   );
 };
 

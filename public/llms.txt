@@ -1,0 +1,29 @@
+# The Enzo Media
+
+> AI-powered creative performance marketing agency headquartered in Varanasi (Banaras), serving Uttar Pradesh (Gonda, Ayodhya, Prayagraj, Ghaziabad) and Delhi NCR.
+
+## Core Services
+- [All Services](https://theenzomedia.com/services): Complete directory of 10 growth, creative, and web disciplines
+- [Performance Ads](https://theenzomedia.com/services/performance-ads): Meta & Google Ads engineered for qualified leads and measurable ROAS
+- [Social Media Growth](https://theenzomedia.com/services/social-media): Editorial content production and Instagram Reels management
+- [High-Converting Video](https://theenzomedia.com/services/high-converting-video): Direct-response ad films, Reels, and YouTube Shorts
+- [Conversion Web Design](https://theenzomedia.com/services/conversion-web-design): Mobile-first landing pages and UI/UX systems
+- [Website Development](https://theenzomedia.com/services/website-development): Fast, SEO-ready React, Next.js & Shopify websites
+- [Brand & Creative Design](https://theenzomedia.com/services/brand-creative): Logo systems, packaging, and visual identity guidelines
+- [AI-Powered Product Imagery](https://theenzomedia.com/services/ai-product-imagery): Exact product-locked AI studio & lifestyle visuals
+- [Commercial Photography](https://theenzomedia.com/services/commercial-photography): Studio product, jewellery, fashion, and real estate shoots
+- [OOH Advertising](https://theenzomedia.com/services/ooh-advertising): Hoardings, print, and transit campaigns
+- [Ecommerce Listing Designs](https://theenzomedia.com/services/ecommerce-listing): Amazon & Flipkart 7-slot galleries and A+ content
+
+## Regional Hubs
+- [Varanasi (Banaras)](https://theenzomedia.com/marketing-agency-varanasi)
+- [Gonda](https://theenzomedia.com/marketing-agency-gonda)
+- [Ayodhya](https://theenzomedia.com/marketing-agency-ayodhya)
+- [Delhi NCR](https://theenzomedia.com/marketing-agency-delhi)
+
+## Portfolio & Contact
+- [Case Studies](https://theenzomedia.com/work)
+- [Work Archive](https://theenzomedia.com/gallery)
+- [Blog & Playbooks](https://theenzomedia.com/blog)
+- Phone / WhatsApp: +91 9220797941
+- Email: theenzomedia@gmail.com

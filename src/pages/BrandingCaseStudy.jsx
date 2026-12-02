@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Document, Page, pdfjs } from 'react-pdf';
 import { motion } from 'framer-motion';
 import { 
@@ -16,8 +17,11 @@ import {
   Heart
 } from 'lucide-react';
 
-// Setup pdf worker
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+// Bundle PDF worker locally with Vite instead of external CDN
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  'pdfjs-dist/build/pdf.worker.min.mjs',
+  import.meta.url
+).toString();
 
 const BrandingCaseStudy = () => {
   const [numPages, setNumPages] = useState(null);
@@ -48,7 +52,7 @@ const BrandingCaseStudy = () => {
   };
 
   return (
-    <main style={{ background: 'var(--background)', minHeight: '100vh', paddingTop: pageWidth < 768 ? '80px' : '120px' }}>
+    <div style={{ background: 'var(--background)', minHeight: '100vh', paddingTop: pageWidth < 768 ? '80px' : '120px' }}>
       
       {/* ─── HERO HEADER ─── */}
       <section style={{ padding: pageWidth < 768 ? '4rem 1.5rem 2rem' : '6rem 2rem 4rem', textAlign: 'center', maxWidth: '1000px', margin: '0 auto' }}>
@@ -115,7 +119,7 @@ const BrandingCaseStudy = () => {
               }}
             >
               <div style={{ color: '#ff4d00', marginBottom: '1.5rem' }}>{item.icon}</div>
-              <h4 style={{ color: 'var(--text-primary)', fontSize: pageWidth < 768 ? '1.5rem' : '1.8rem', fontWeight: 800, marginBottom: '1rem', fontFamily: "'Outfit', sans-serif" }}>{item.title}</h4>
+              <h3 style={{ color: 'var(--text-primary)', fontSize: pageWidth < 768 ? '1.5rem' : '1.8rem', fontWeight: 800, marginBottom: '1rem', fontFamily: "var(--font-display)" }}>{item.title}</h3>
               <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, fontSize: pageWidth < 768 ? '1rem' : '1.1rem', fontWeight: 500 }}>{item.desc}</p>
             </motion.div>
           ))}
@@ -205,7 +209,7 @@ const BrandingCaseStudy = () => {
                   <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#ff4d00', fontFamily: "'Space Grotesk', sans-serif", opacity: 0.5 }}>{p.step}</span>
                   <div style={{ color: '#ff4d00', background: 'rgba(255,77,0,0.1)', padding: '10px', borderRadius: '10px' }}>{p.icon}</div>
                 </div>
-                <h5 style={{ color: 'var(--text-primary)', fontSize: '1.3rem', fontWeight: 800, marginBottom: '0.8rem', fontFamily: "'Outfit', sans-serif" }}>{p.title}</h5>
+                <h3 style={{ color: 'var(--text-primary)', fontSize: '1.3rem', fontWeight: 800, marginBottom: '0.8rem', fontFamily: "var(--font-display)" }}>{p.title}</h3>
                 <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '0.95rem', fontWeight: 500 }}>{p.desc}</p>
               </motion.div>
             ))}
@@ -264,7 +268,7 @@ const BrandingCaseStudy = () => {
                 >
                   <div style={{ marginTop: '3px' }}>{item.icon}</div>
                   <div>
-                    <h6 style={{ color: 'var(--text-primary)', fontSize: '1rem', fontWeight: 800, marginBottom: '0.3rem', fontFamily: "'Outfit', sans-serif" }}>{item.title}</h6>
+                    <h3 style={{ color: 'var(--text-primary)', fontSize: '1rem', fontWeight: 800, marginBottom: '0.3rem', fontFamily: "var(--font-display)" }}>{item.title}</h3>
                     <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.5, fontWeight: 500 }}>{item.desc}</p>
                   </div>
                 </motion.div>
@@ -306,27 +310,13 @@ const BrandingCaseStudy = () => {
 
           <h2 style={{ color: 'var(--text-primary)', fontSize: pageWidth < 768 ? '2.2rem' : '3rem', fontWeight: 900, marginBottom: '1.2rem', fontFamily: "'Outfit', sans-serif", lineHeight: 1.1 }}>Ready to Build <br/>Your Brand?</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: pageWidth < 768 ? '1rem' : '1.2rem', marginBottom: '2rem', fontWeight: 500 }}>Let's create an identity that lasts.</p>
-          <motion.button 
-            whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(255, 77, 0, 0.4)' }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => window.location.href = '#contact'}
-            style={{ 
-              padding: pageWidth < 768 ? '1rem 2rem' : '1.2rem 3rem', 
-              background: 'linear-gradient(135deg, #ff4d00 0%, #cc3d00 100%)', 
-              color: '#fff', 
-              border: 'none', 
-              borderRadius: '100px', 
-              fontWeight: 800, 
-              fontSize: pageWidth < 768 ? '0.9rem' : '1rem', 
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.8rem',
-              transition: 'box-shadow 0.3s ease'
-            }}
+          <Link
+            to="/#contact"
+            className="btn-primary"
+            style={{ padding: pageWidth < 768 ? '1rem 2rem' : '1.1rem 2.5rem' }}
           >
             Start Your Project <ArrowRight size={20} />
-          </motion.button>
+          </Link>
         </motion.div>
       </section>
       
@@ -344,7 +334,7 @@ const BrandingCaseStudy = () => {
         }
       `}</style>
 
-    </main>
+    </div>
   );
 };
 

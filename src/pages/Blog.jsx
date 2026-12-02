@@ -1,109 +1,134 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
 const blogPosts = [
   {
     id: 'best-digital-marketing-varanasi-2026',
     title: 'How to Find the Best Digital Marketing Agency in Varanasi in 2026',
     date: 'May 14, 2026',
-    excerpt: 'Stop wasting ad spend on agencies that don\'t deliver. Here is the ultimate guide to finding the top performance marketing and SEO experts in UP.',
-    image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0db?q=80&w=800&auto=format&fit=crop'
+    excerpt: 'Stop wasting ad spend on vanity impressions. Here is how to evaluate performance marketing and local SEO agencies in UP.',
+    image: 'https://images.unsplash.com/photo-1561361513-2d000a50f0db?q=75&w=800&auto=format&fit=crop',
   },
   {
     id: 'facebook-ads-failing-2026',
     title: 'Why Facebook Ads Are Failing in 2026 (And What to Do Instead)',
     date: 'May 13, 2026',
-    excerpt: 'Are your Facebook Ads dying? Discover why traditional social media marketing is failing in India and the AI tools you must use to recover your ROI.',
-    image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1974&auto=format&fit=crop'
+    excerpt: 'Why boosted posts stopped converting in India — and the creative testing & pixel signals required to recover ROAS.',
+    image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=75&w=800&auto=format&fit=crop',
   },
   {
     id: 'real-estate-marketing-strategy-2026',
     title: 'Digital Marketing Strategy for Real Estate Businesses: The 2026 Playbook',
     date: 'May 12, 2026',
-    excerpt: 'The exact digital marketing blueprint that top real estate developers in Delhi NCR and UP are using to generate high-quality home buyer leads.',
-    image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=800&auto=format&fit=crop'
+    excerpt: 'The exact paid search, local SEO, and video funnel top developers in Delhi NCR and Ayodhya use to book qualified site visits.',
+    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=75&w=800&auto=format&fit=crop',
   },
   {
     id: 'website-performance-seo-2026',
     title: 'Why Website Speed is the Ultimate SEO Ranking Factor in 2026',
     date: 'May 11, 2026',
-    excerpt: 'Beautiful designs don\'t matter if your website is slow. Discover why Google penalizes slow websites and how technical SEO drives revenue.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop'
+    excerpt: 'Heavy pages bleed paid clicks and search rankings. Learn how Core Web Vitals directly improve lead volume.',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=75&w=800&auto=format&fit=crop',
   },
   {
     id: 'brand-identity-scaling-business',
     title: 'Beyond Logos: How to Build a Brand Identity That Scales',
     date: 'May 10, 2026',
-    excerpt: 'Your brand is not just a logo; it is how your customers feel. Learn the psychology of premium branding and how it commands higher prices.',
-    image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=2070&auto=format&fit=crop'
+    excerpt: 'How cohesive typography, packaging, and visual systems let businesses charge stronger margins and win instant trust.',
+    image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=75&w=800&auto=format&fit=crop',
   },
   {
     id: 'b2b-lead-generation-strategies',
-    title: 'B2B Lead Generation: Cold Outreach Strategies That Actually Work',
+    title: 'B2B Lead Generation: Outreach & Search Strategies That Convert',
     date: 'May 9, 2026',
-    excerpt: 'Struggling to close high-ticket clients? Stop spamming and start connecting. Here is our exact blueprint for high-converting B2B lead generation.',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop'
-  },
-  {
-    id: 'real-estate-digital-marketing-seo-2026',
-    title: 'Real Estate Marketing in 2026: The Ultimate SEO & Lead Gen Guide',
-    date: 'May 12, 2026',
-    excerpt: 'Stop wasting money on dead leads. Learn the exact high-intent keywords, voice search trends, and local SEO strategies top property builders use to dominate in 2026.',
-    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1973&auto=format&fit=crop'
+    excerpt: 'Move past cold spam. A practical blueprint for capturing high-ticket B2B inquiries via Google Search and LinkedIn.',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?q=75&w=800&auto=format&fit=crop',
   },
   {
     id: 'local-seo-ai-trends-2026',
-    title: 'Top Digital Marketing Trends for Indian Businesses in 2026',
-    date: 'May 10, 2026',
-    excerpt: 'The 2026 playbook for Indian businesses: Why dominating Google\'s 3-Pack and shifting to AI-driven regional marketing is the key to local supremacy.',
-    image: 'https://images.unsplash.com/photo-1596495577886-d925f1b75389?q=80&w=800&auto=format&fit=crop'
+    title: 'Top Digital Marketing & Local SEO Trends for Indian Businesses in 2026',
+    date: 'May 8, 2026',
+    excerpt: 'How Google Maps 3-Pack dominance and regional Hinglish creative hooks outperform generic metro-agency templates.',
+    image: 'https://images.unsplash.com/photo-1596495577886-d925f1b75389?q=75&w=800&auto=format&fit=crop',
   },
   {
     id: 'ai-importance-2026',
     title: 'Why AI is the Backbone of Creative Strategy in 2026',
     date: 'May 4, 2026',
-    excerpt: 'The shift from manual execution to AI-driven strategy is no longer a choice—it is a survival mechanism for brands.',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2070&auto=format&fit=crop'
+    excerpt: 'How product-locked AI visuals and rapid hook testing slash production costs while increasing campaign output.',
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?q=75&w=800&auto=format&fit=crop',
   },
   {
     id: 'performance-creative',
     title: 'The Death of "Vanilla" Ad Creative',
     date: 'April 20, 2026',
-    excerpt: 'How high-end editorial aesthetics are outperforming traditional marketing templates in every industry.',
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1964&auto=format&fit=crop'
-  }
+    excerpt: 'Why editorial visual craft beats generic discount templates across Meta and YouTube feeds.',
+    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=75&w=800&auto=format&fit=crop',
+  },
 ];
 
 const Blog = () => {
-  const navigate = useNavigate();
-  
   return (
-    <main style={{ background: 'transparent', padding: '160px 0' }}>
-      <div className="container">
-        <div className="reveal" style={{ textAlign: 'center', marginBottom: '8rem' }}>
-          <span className="section-label">Editorial Blog</span>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 6vw, 6rem)', fontWeight: 900, lineHeight: 1.15, letterSpacing: '-0.05em', color: 'var(--text-primary)' }}>
-            Thoughts on <span className="text-accent">Growth.</span>
+    <div className="sub-page">
+      <section className="section-standard" style={{ borderBottom: '1px solid var(--border-color)' }}>
+        <div className="container">
+          <Link to="/" className="back-link" style={{ marginTop: 0 }}>
+            ← Back to Home
+          </Link>
+          <span className="section-label">Editorial Insights</span>
+          <h1 className="page-title">
+            Playbooks on <span className="text-accent">Growth.</span>
           </h1>
+          <p className="page-description">
+            Actionable breakdowns on paid ads, local SEO, website speed, and brand positioning tailored for Indian businesses.
+          </p>
         </div>
+      </section>
 
-        <div className="reveal stagger-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '4rem' }}>
-          {blogPosts.map((post) => (
-            <div key={post.id} className="card" style={{ padding: '0', overflow: 'hidden', textAlign: 'left', cursor: 'pointer' }} onClick={() => navigate(`/blog/${post.id}`)}>
-              <div style={{ height: '300px', width: '100%', overflow: 'hidden' }}>
-                <img src={post.image} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.6s' }} onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'} onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
-              </div>
-              <div style={{ padding: '2.5rem' }}>
-                <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-tertiary)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{post.date}</div>
-                <h2 style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--text-primary)', marginBottom: '1.5rem', lineHeight: 1.2 }}>{post.title}</h2>
-                <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '2rem' }}>{post.excerpt}</p>
-                <span style={{ color: '#e8352a', fontWeight: 800, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Read Post ↗</span>
-              </div>
-            </div>
-          ))}
+      <section className="section-standard">
+        <div className="container">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '1.5rem' }}>
+            {blogPosts.map((post) => (
+              <Link
+                key={post.id}
+                to={`/blog/${post.id}`}
+                className="card"
+                style={{ overflow: 'hidden', textDecoration: 'none', display: 'flex', flexDirection: 'column' }}
+              >
+                <div style={{ aspectRatio: '16 / 10', width: '100%', overflow: 'hidden', backgroundColor: '#0E0E11' }}>
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                </div>
+                <div style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between', gap: '1rem' }}>
+                  <div>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-tertiary)', marginBottom: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                      {post.date}
+                    </div>
+                    <h2 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.75rem', lineHeight: 1.25 }}>
+                      {post.title}
+                    </h2>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', lineHeight: 1.65, margin: 0 }}>
+                      {post.excerpt}
+                    </p>
+                  </div>
+                  <span style={{ color: 'var(--primary-light)', fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '0.8125rem', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                    Read Article <ArrowUpRight size={15} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
-    </main>
+      </section>
+    </div>
   );
 };
 

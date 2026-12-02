@@ -1,247 +1,118 @@
-import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Search, Map, Zap, TrendingUp } from 'lucide-react';
-
-gsap.registerPlugin(ScrollTrigger);
+import React from 'react';
 
 const steps = [
   {
     num: '01',
+    timing: 'Days 1–3',
     title: 'Discovery Audit',
-    desc: 'Deep dive into your business, audience, and competitive landscape to find the real growth levers.',
-    Icon: Search,
-    color: '#ff2200',
+    desc: 'We inspect your existing ad accounts, website drop-offs, Google Maps visibility, and competitor positioning to locate immediate leaks.',
   },
   {
     num: '02',
+    timing: 'Days 4–6',
     title: 'Growth Blueprint',
-    desc: 'A custom strategy roadmap built around your specific market, budget, and goals.',
-    Icon: Map,
-    color: '#ff4d00',
+    desc: 'A channel plan mapped to your city, ticket size, and monthly budget — locking exact target cost-per-lead before spending a rupee.',
   },
   {
     num: '03',
-    title: 'Relentless Execution',
-    desc: 'Campaigns launched with precision. Creatives built to stop the scroll and convert at every stage.',
-    Icon: Zap,
-    color: '#ff7b00',
+    timing: 'Week 2',
+    title: 'Production & Launch',
+    desc: 'Scripts, visual creatives, landing page polish, and pixel tracking deployed together as one coherent launch.',
   },
   {
     num: '04',
-    title: 'Optimize & Scale',
-    desc: "Test, learn, and compound. We double down on what works and kill what doesn't.",
-    Icon: TrendingUp,
-    color: '#ffaa00',
+    timing: 'Weekly Loop',
+    title: 'Compound & Scale',
+    desc: 'We cut losing creatives early, refresh winning angles every cycle, and concentrate spend on profitable acquisition.',
   },
 ];
 
-const Process = () => {
-  const wrapperRef = useRef(null);
-  const stickyRef = useRef(null);
-  const trackRef = useRef(null);
-
-  useEffect(() => {
-    const wrapper = wrapperRef.current;
-    const sticky = stickyRef.current;
-    const track = trackRef.current;
-    if (!wrapper || !sticky || !track) return;
-
-    const ctx = gsap.context(() => {
-      gsap.to(track, {
-        x: () => -(track.scrollWidth - track.offsetWidth),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: wrapper,
-          start: 'top top',
-          end: () => `+=${track.scrollWidth - track.offsetWidth}`,
-          pin: sticky,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-    });
-
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <div ref={wrapperRef} id="process" style={{ position: 'relative' }}>
-
-      {/* Sticky viewport */}
+const Process = () => (
+  <section id="process" className="band-light section-standard">
+    <div className="container">
       <div
-        ref={stickyRef}
         style={{
-          position: 'sticky',
-          top: 0,
-          height: '100vh',
-          overflow: 'hidden',
           display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          background: 'transparent',
+          justifyContent: 'space-between',
+          alignItems: 'flex-end',
+          flexWrap: 'wrap',
+          gap: '1.5rem',
+          marginBottom: 'clamp(2.5rem, 4.5vw, 4rem)',
         }}
       >
-        {/* Section Header */}
-        <div style={{ padding: '0 4rem 3rem', flexShrink: 0 }}>
-          <span className="section-label">How We Do It</span>
-          <div style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '1rem',
-          }}>
-            <h2 style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontSize: 'clamp(2.2rem, 5vw, 5rem)',
-              fontWeight: 900,
-              lineHeight: 1.05,
-              letterSpacing: '-0.04em',
-              color: 'var(--text-primary)',
-              margin: 0,
-            }}>
-              A Strategic{' '}
-              <span style={{ color: '#ff4d00' }}>Blueprint.</span>
-            </h2>
-            <p style={{
-              color: '#71717a',
-              fontSize: '1rem',
-              lineHeight: 1.6,
-              maxWidth: '340px',
-              margin: 0,
-            }}>
-              From deep discovery to exponential scaling, our process is designed for precision and results.{' '}
-              <span style={{ opacity: 0.5 }}>Scroll →</span>
-            </p>
-          </div>
+        <div>
+          <span className="section-label">Method</span>
+          <h2 className="editorial-h2">
+            From audit to scale in <span className="serif-italic text-accent">four beats.</span>
+          </h2>
         </div>
-
-        {/* Horizontal track */}
-        <div
-          ref={trackRef}
-          style={{
-            display: 'flex',
-            gap: '1.5rem',
-            paddingLeft: '4rem',
-            paddingRight: '4rem',
-            willChange: 'transform',
-          }}
-        >
-          {steps.map((step, i) => (
-            <div
-              key={step.num}
-              style={{
-                flexShrink: 0,
-                width: 'clamp(300px, 30vw, 480px)',
-                height: '420px',
-                background: 'var(--card-bg)',
-                backdropFilter: 'blur(20px)',
-                border: '1px solid var(--border-color)',
-                borderRadius: '32px',
-                padding: '3rem',
-                position: 'relative',
-                overflow: 'hidden',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                transition: 'border-color 0.4s ease, transform 0.4s ease',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = step.color;
-                e.currentTarget.style.transform = 'translateY(-6px)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = 'var(--border-color)';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
-            >
-              {/* Ghost number background */}
-              <div style={{
-                position: 'absolute',
-                top: '-10px',
-                right: '16px',
-                fontSize: '9rem',
-                fontWeight: 900,
-                color: 'rgba(255,255,255,0.04)',
-                fontFamily: "'Outfit', sans-serif",
-                lineHeight: 1,
-                pointerEvents: 'none',
-                userSelect: 'none',
-              }}>{step.num}</div>
-
-              {/* Top glow */}
-              <div style={{
-                position: 'absolute',
-                top: 0, left: 0,
-                width: '200px', height: '200px',
-                background: `radial-gradient(circle, ${step.color}18 0%, transparent 70%)`,
-                pointerEvents: 'none',
-              }} />
-
-              {/* Icon */}
-              <div style={{
-                width: '54px', height: '54px',
-                background: `${step.color}18`,
-                border: `1px solid ${step.color}35`,
-                borderRadius: '16px',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: step.color,
-              }}>
-                <step.Icon size={24} strokeWidth={1.5} />
-              </div>
-
-              {/* Content */}
-              <div>
-                <h4 style={{
-                  color: '#fff',
-                  fontSize: '1.8rem',
-                  fontWeight: 800,
-                  marginBottom: '1rem',
-                  fontFamily: "'Outfit', sans-serif",
-                  letterSpacing: '-0.03em',
-                  lineHeight: 1.15,
-                }}>
-                  {step.title}
-                </h4>
-                <p style={{
-                  color: '#71717a',
-                  lineHeight: 1.7,
-                  fontSize: '1rem',
-                }}>
-                  {step.desc}
-                </p>
-              </div>
-
-              {/* Bottom accent bar */}
-              <div style={{
-                position: 'absolute',
-                bottom: 0, left: 0,
-                width: '100%', height: '3px',
-                background: `linear-gradient(90deg, transparent, ${step.color}, transparent)`,
-              }} />
-            </div>
-          ))}
-        </div>
+        <p className="section-subcopy" style={{ margin: 0, maxWidth: '40ch' }}>
+          Zero bloated retainers. Clear deliverables every single week.
+        </p>
       </div>
 
-      {/* Mobile fallback */}
-      <style>{`
-        @media (max-width: 768px) {
-          #process {
-            height: auto !important;
-          }
-          #process [style*="position: sticky"] {
-            position: relative !important;
-            height: auto !important;
-            overflow-x: auto !important;
-            -webkit-overflow-scrolling: touch;
-          }
-        }
-      `}</style>
+      {/* Pure Editorial Serif-Numbered Grid — ZERO Boxes, ZERO Icons */}
+      <div className="process-editorial-grid">
+        {steps.map((s) => (
+          <article
+            key={s.num}
+            style={{
+              padding: '2rem 1.5rem 2rem 0',
+              borderTop: '1px solid var(--bone-rule-strong)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '1.25rem',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <span
+                className="tabular-nums"
+                style={{
+                  fontFamily: 'var(--font-serif)',
+                  fontStyle: 'italic',
+                  fontSize: 'clamp(2.6rem, 3.8vw, 3.6rem)',
+                  lineHeight: 0.9,
+                  color: 'var(--ink-dark)',
+                }}
+              >
+                {s.num}
+              </span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--ink-dark-muted)' }}>
+                {s.timing}
+              </span>
+            </div>
+
+            <div>
+              <h3 style={{ fontSize: '1.35rem', fontWeight: 500, color: 'var(--ink-dark)', margin: '0 0 0.65rem' }}>
+                {s.title}
+              </h3>
+              <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: 1.65, color: 'var(--ink-dark-muted)' }}>
+                {s.desc}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
-  );
-};
+
+    <style>{`
+      .process-editorial-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(1.5rem, 3vw, 2.25rem);
+      }
+      @media (max-width: 1024px) {
+        .process-editorial-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 600px) {
+        .process-editorial-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    `}</style>
+  </section>
+);
 
 export default Process;

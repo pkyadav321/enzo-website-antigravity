@@ -2,96 +2,119 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const Footer = () => (
-  <footer className="footer" style={{ overflowX: 'hidden' }}>
-    {/* Big footer marquee - Full Width (Edge to Edge) */}
-    <div className="footer-marquee-container" style={{ borderBottom: '1px solid var(--border-color)', padding: '3rem 0', marginBottom: '5rem', overflow: 'hidden', background: 'var(--section-bg)' }}>
-      <div className="marquee-container" style={{ position: 'relative', opacity: 1 }}>
-        <div className="marquee-content" style={{ fontSize: 'clamp(2rem, 8vw, 10rem)', fontWeight: 900, lineHeight: 1 }}>
-          {[...Array(5)].map((_, i) => (
-            <span key={i} className="marquee-brand-text" style={{ display: 'inline-block', paddingRight: '6rem' }}>
-              THE ENZO MEDIA.
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-
-    <div className="container">
-      <div className="footer-grid">
-        <div className="footer-brand">
-          <Link to="/" style={{ display: 'inline-flex', marginBottom: '1.25rem' }}>
-            <img src="/images/logodarktheme/logo.webp" alt="The Enzo Media" style={{ height: '34px', width: 'auto', objectFit: 'contain' }} />
+  <footer className="footer">
+    <div className="container" style={{ paddingTop: 'clamp(3.5rem, 6vw, 5.5rem)' }}>
+      <div className="footer-grid" style={{ paddingBottom: 'clamp(3rem, 5vw, 4.5rem)', borderBottom: '1px solid var(--obsidian-rule)' }}>
+        <div>
+          <Link to="/" style={{ display: 'inline-flex', marginBottom: '1.25rem' }} aria-label="The Enzo Media Home">
+            <img
+              src="/images/logodarktheme/logo.webp"
+              alt="The Enzo Media"
+              width="55"
+              height="34"
+              style={{ height: '32px', width: '52px', objectFit: 'contain' }}
+            />
           </Link>
-          <p style={{ color: '#666', fontSize: '1rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-            A premium creative performance agency helping brands across <b>Gonda</b>, <b>Ayodhya</b>, <b>Varanasi (Banaras)</b>, and <b>Delhi NCR</b> scale with data-driven marketing and creative excellence.
+          <p style={{ color: 'var(--ink-light-muted)', fontSize: '0.94rem', lineHeight: 1.65, margin: '0 0 1.5rem', maxWidth: '30ch' }}>
+            Creative performance studio scaling brands across Uttar Pradesh and Delhi NCR.
           </p>
-          <div className="footer-socials" style={{ display: 'flex', gap: '1rem' }}>
-            <a href="https://www.instagram.com/theenzomedia" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Instagram">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-              </svg>
+          <div style={{ display: 'flex', gap: '1.25rem' }}>
+            <a href="https://www.instagram.com/theenzomedia" target="_blank" rel="noopener noreferrer" className="link-underline" style={{ fontSize: '0.85rem' }}>
+              Instagram ↗
             </a>
-            <a href="https://www.facebook.com/theenzomedia" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Facebook">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-              </svg>
+            <a href="https://www.facebook.com/theenzomedia" target="_blank" rel="noopener noreferrer" className="link-underline" style={{ fontSize: '0.85rem' }}>
+              Facebook ↗
             </a>
           </div>
         </div>
 
         <div className="footer-col">
-          <h4 style={{ color: 'var(--text-primary)', fontSize: '0.9rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.5rem' }}>Quick Links</h4>
-          <ul style={{ listStyle: 'none', padding: 0 }}>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/#services" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>All Services</Link></li>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/work" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>Case Studies</Link></li>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/about" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>About Us</Link></li>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/gallery" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>Work Gallery</Link></li>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/blog" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>Blog Insights</Link></li>
+          <h3 className="eyebrow" style={{ color: 'var(--ink-light)', margin: '0 0 1.15rem' }}>Navigation</h3>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.65rem' }}>
+            <li><Link to="/gallery">Work Archive</Link></li>
+            <li><Link to="/work">Case Studies</Link></li>
+            <li><Link to="/services">All Capabilities</Link></li>
+            <li><Link to="/about">Studio</Link></li>
+            <li><Link to="/blog">Journal</Link></li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h4 style={{ color: 'var(--text-primary)', fontSize: '0.9rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.5rem' }}>Core Solutions</h4>
-          <ul style={{ listStyle: 'none', padding: 0 }}>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/digital-marketing-varanasi" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>Digital Marketing</Link></li>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/google-ads-agency" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>Google Ads</Link></li>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/social-media-marketing" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>Social Media</Link></li>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/services/performance-ads" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>Performance Ads</Link></li>
+          <h3 className="eyebrow" style={{ color: 'var(--ink-light)', margin: '0 0 1.15rem' }}>Disciplines</h3>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.65rem' }}>
+            <li><Link to="/services/performance-ads">Performance Ads</Link></li>
+            <li><Link to="/google-ads-agency">Google Ads</Link></li>
+            <li><Link to="/social-media-marketing">Social Media</Link></li>
+            <li><Link to="/services/brand-creative">Brand Identity</Link></li>
+            <li><Link to="/services/website-development">Web Development</Link></li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h4 style={{ color: 'var(--text-primary)', fontSize: '0.9rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.5rem' }}>Service Areas</h4>
-          <ul style={{ listStyle: 'none', padding: 0 }}>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/marketing-agency-gonda" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>Gonda</Link></li>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/marketing-agency-ayodhya" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>Ayodhya</Link></li>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/marketing-agency-varanasi" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>Varanasi (Banaras)</Link></li>
-            <li style={{ marginBottom: '0.75rem' }}><Link to="/marketing-agency-delhi" style={{ color: '#666', textDecoration: 'none', transition: 'color 0.3s' }}>Delhi NCR</Link></li>
+          <h3 className="eyebrow" style={{ color: 'var(--ink-light)', margin: '0 0 1.15rem' }}>Regional</h3>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.65rem' }}>
+            <li><Link to="/marketing-agency-varanasi">Varanasi (Banaras)</Link></li>
+            <li><Link to="/marketing-agency-gonda">Gonda</Link></li>
+            <li><Link to="/marketing-agency-ayodhya">Ayodhya</Link></li>
+            <li><Link to="/marketing-agency-delhi">Delhi NCR</Link></li>
+            <li><Link to="/marketing-agency-prayagraj">Prayagraj</Link></li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h4 style={{ color: 'var(--text-primary)', fontSize: '0.9rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.5rem' }}>Location</h4>
-          <div className="footer-location" style={{ color: '#666' }}>
-            <div className="loc-label" style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#444', marginBottom: '0.3rem' }}>Headquarters</div>
-            <div className="loc-city" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>Varanasi, UP</div>
-            <div className="loc-country">India</div>
-          </div>
+          <h3 className="eyebrow" style={{ color: 'var(--ink-light)', margin: '0 0 1.15rem' }}>Headquarters</h3>
+          <p style={{ margin: '0 0 0.4rem', color: 'var(--ink-light)', fontWeight: 500 }}>Varanasi, Uttar Pradesh</p>
+          <p style={{ margin: '0 0 0.4rem', color: 'var(--ink-light-muted)', fontSize: '0.9rem' }}>+91 9220797941</p>
+          <p style={{ margin: 0, color: 'var(--ink-light-muted)', fontSize: '0.9rem' }}>theenzomedia@gmail.com</p>
         </div>
       </div>
 
-      <div className="footer-bottom" style={{ borderTop: '1px solid var(--border-color)', marginTop: '5rem', padding: '2rem 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', color: 'var(--text-tertiary)', flexWrap: 'wrap', gap: '1rem' }}>
+      {/* Monumental Rejouice-style Wordmark Signature */}
+      <div
+        aria-hidden="true"
+        style={{
+          paddingBlock: 'clamp(1.75rem, 3.5vw, 3rem)',
+          borderBottom: '1px solid var(--obsidian-rule)',
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontSize: 'clamp(3.2rem, 11.8vw, 11.5rem)',
+            fontWeight: 500,
+            lineHeight: 0.88,
+            letterSpacing: '-0.045em',
+            color: 'var(--ink-light)',
+            whiteSpace: 'nowrap',
+            userSelect: 'none',
+          }}
+        >
+          enzo<span className="serif-italic text-accent">media.</span>
+        </div>
+      </div>
+
+      <div
+        style={{
+          paddingTop: '1.5rem',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          fontSize: '0.84rem',
+          color: 'var(--ink-light-muted)',
+          flexWrap: 'wrap',
+          gap: '1rem',
+        }}
+      >
         <span>© {new Date().getFullYear()} The Enzo Media. All rights reserved.</span>
-        <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
-          <Link to="/privacy-policy" style={{ color: '#444', textDecoration: 'none', transition: 'color 0.2s' }}
-            onMouseEnter={e => e.currentTarget.style.color = '#ff4d00'}
-            onMouseLeave={e => e.currentTarget.style.color = '#444'}
-          >Privacy Policy</Link>
-          <Link to="/terms-and-conditions" style={{ color: '#444', textDecoration: 'none', transition: 'color 0.2s' }}
-            onMouseEnter={e => e.currentTarget.style.color = '#ff4d00'}
-            onMouseLeave={e => e.currentTarget.style.color = '#444'}
-          >Terms & Conditions</Link>
-          <span>Made in Varanasi</span>
+        <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
+          <Link to="/privacy-policy" style={{ color: 'var(--ink-light-muted)', textDecoration: 'none' }}>
+            Privacy Policy
+          </Link>
+          <Link to="/terms-and-conditions" style={{ color: 'var(--ink-light-muted)', textDecoration: 'none' }}>
+            Terms &amp; Conditions
+          </Link>
+          <span>Varanasi, India</span>
         </div>
       </div>
     </div>
@@ -99,4 +122,3 @@ const Footer = () => (
 );
 
 export default Footer;
-

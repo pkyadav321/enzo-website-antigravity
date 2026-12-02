@@ -418,28 +418,28 @@ const BlogPost = () => {
   }
 
   return (
-    <main style={{ background: 'transparent', padding: '160px 0' }}>
-      <div className="container" style={{ maxWidth: '900px' }}>
-        <Link to="/blog" className="back-link" style={{ marginBottom: '2rem', display: 'inline-block', color: 'var(--text-secondary)', textDecoration: 'none' }}>
+    <div style={{ background: 'transparent', padding: '120px 0 80px' }}>
+      <div className="container" style={{ maxWidth: '860px' }}>
+        <Link to="/blog" className="back-link" style={{ marginTop: 0 }}>
           ← Back to Blog
         </Link>
-        <div className="reveal" style={{ marginBottom: '4rem' }}>
+        <div style={{ marginBottom: '3rem' }}>
           <span className="section-label">{post.tagline}</span>
-          <h1 style={{ fontSize: 'clamp(2rem, 5vw, 4.5rem)', fontWeight: 900, lineHeight: 1.15, letterSpacing: '-0.04em', color: 'var(--text-primary)', marginTop: '2rem' }}>
-            {post.title.split(' ').map((word, i) => i > 4 ? <span key={i} className="text-accent">{word} </span> : word + ' ')}
+          <h1 style={{ fontSize: 'clamp(2rem, 4.5vw, 3.6rem)', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.025em', color: 'var(--text-primary)', marginTop: '0.75rem' }}>
+            {post.title}
           </h1>
-          <div style={{ marginTop: '2rem', fontSize: '0.9rem', color: 'var(--text-tertiary)', fontWeight: 700 }}>
-            PUBLISHED {post.date} • {post.readTime}
+          <div style={{ marginTop: '1.25rem', fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--text-tertiary)', fontWeight: 700 }}>
+            PUBLISHED {post.date} · {post.readTime}
           </div>
         </div>
 
-        <div className="reveal stagger-1" style={{ width: '100%', height: '500px', overflow: 'hidden', borderRadius: '24px', marginBottom: '4rem', border: '1px solid var(--border-color)' }}>
-          <img src={post.image} alt={post.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <div style={{ width: '100%', aspectRatio: '16 / 9', overflow: 'hidden', borderRadius: 'var(--radius-md)', marginBottom: '3rem', border: '1px solid var(--border-color)' }}>
+          <img src={post.image} alt={post.title} width="860" height="484" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
 
-        <div className="reveal stagger-2" style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', lineHeight: 1.9, textAlign: 'left' }}>
+        <div style={{ color: 'var(--text-secondary)', fontSize: '1.08rem', lineHeight: 1.85, textAlign: 'left' }}>
           {markdownContent ? (
-            <div className="markdown-body" style={{ color: 'var(--text-secondary)', fontSize: '1.2rem', lineHeight: 1.9 }}>
+            <div className="markdown-body" style={{ color: 'var(--text-secondary)', fontSize: '1.08rem', lineHeight: 1.85 }}>
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {markdownContent}
               </ReactMarkdown>
@@ -448,19 +448,22 @@ const BlogPost = () => {
             post.content
           )}
           
-          <p style={{ marginBottom: '2.5rem', marginTop: '2.5rem' }}>
-            The conclusion is simple: Brands that prioritize creative excellence combined with data-driven strategy will compound their growth at a rate that traditional agencies simply cannot match.
+          <p style={{ marginBottom: '2rem', marginTop: '2rem' }}>
+            The conclusion is simple: brands that combine editorial creative craft with disciplined performance tracking compound growth far faster than ad-hoc campaigns.
           </p>
         </div>
 
-        <div className="reveal" style={{ marginTop: '8rem', padding: '6rem', border: '1px solid var(--border-color)', borderRadius: '30px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', top: '-50%', left: '-50%', width: '200%', height: '200%', background: 'radial-gradient(circle, rgba(232,53,42,0.05) 0%, transparent 50%)', pointerEvents: 'none' }} />
-            <h3 style={{ color: 'var(--text-primary)', fontSize: '1.5rem', fontWeight: 900, position: 'relative', zIndex: 1 }}>The Future is Performance-Driven.</h3>
-            <p style={{ color: 'var(--text-secondary)', marginTop: '1rem', position: 'relative', zIndex: 1 }}>Join The Enzo Media in the 2026 Creative Revolution.</p>
-            <Link to="/#contact" className="btn-primary" style={{ marginTop: '2rem', display: 'inline-flex' }}>Start Your Journey →</Link>
+        <div className="card" style={{ marginTop: '4rem', padding: 'clamp(2rem, 5vw, 3.5rem)', textAlign: 'center' }}>
+          <h2 style={{ color: 'var(--text-primary)', fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 700, margin: '0 0 0.75rem' }}>
+            Want this playbook applied to your business?
+          </h2>
+          <p style={{ color: 'var(--text-secondary)', margin: '0 auto 1.75rem', maxWidth: '48ch' }}>
+            Book a free 30-minute audit with The Enzo Media team.
+          </p>
+          <Link to="/#contact" className="btn-primary">Get a Free Audit →</Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 };
 

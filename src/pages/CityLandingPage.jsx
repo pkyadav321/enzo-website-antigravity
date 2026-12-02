@@ -47,7 +47,7 @@ const cityData = {
     ],
     futureTrends: [
       { year: '2025-26', headline: 'Smart City Expansion', detail: 'Varanasi Smart City Mission is digitising civic infrastructure, creating massive demand for local service providers found via online search.' },
-      { year: '2026-27', headline: 'Tourism Doubles Post-Corridor', detail: 'Kashi Vishwanath Corridor Phase 2 and Ganga Cruise projects are expected to push annual footfall past 20 million, creating fresh demand for hospitality marketing.' },
+      { year: '2026-27', headline: 'Tourism Continues Post-Corridor Surge', detail: 'Kashi Vishwanath Corridor Phase 2 and riverfront hospitality projects are sustaining multi-crore annual visitor footfall, creating fresh demand for hotels, restaurants, and local service brands.' },
       { year: '2027-30', headline: 'Digital-First Consumer Generation', detail: 'Millennials and Gen-Z in Varanasi are driving e-commerce adoption. Local fashion, food, and wellness brands that build digital presence today will dominate the next decade.' },
     ],
     industries: [
@@ -70,7 +70,7 @@ const cityData = {
     img: '/images/cities/ayodhya.webp',
     accentColor: '#f57c00',
     tagline: 'India\'s Fastest Growing Investment Destination',
-    heroStat: ['85,000 Cr+', 'Planned Investment', '50,000+', 'New Hotel Rooms', '50 Crore+', 'Annual Visitors (2025)'],
+    heroStat: ['85,000 Cr+', 'Planned Investment', '50,000+', 'New Hotel Rooms', '16 Crore+', 'Annual Visitors'],
     overview: 'Ayodhya is not just a religious city — it is India\'s fastest-growing investment destination. The Ram Mandir consecration in January 2024 triggered one of India\'s biggest real estate and tourism booms. Rs 85,000+ crore worth of projects are planned. Property prices have surged 300-500% in 2 years. Hotels, resorts, restaurants, and retail are mushrooming. For any business here — digital marketing is not optional. It is survival.',
     whyDigital: [
       {
@@ -91,13 +91,13 @@ const cityData = {
       {
         icon: '🏪',
         title: 'Retail and F&B Explosion',
-        body: 'National brands like McDonald\'s, Big Bazaar, and luxury hotels are entering Ayodhya. Local businesses that do not establish digital presence risk being buried by these brands in Google Search results within 12 months.',
+        body: 'National QSR, retail, and luxury hospitality chains are entering Ayodhya rapidly. Local businesses that do not establish strong Google Maps and search visibility risk losing walk-in buyers within 12 months.',
       },
     ],
     marketData: [
       { label: 'Planned Investment', value: 'Rs 85,000 Cr+', note: 'Across real estate, tourism, infra' },
       { label: 'Circle Rate Hikes', value: 'Up to 200%', note: 'Updated to reflect true market values' },
-      { label: 'Annual Visitors (2025)', value: '50 Crore+', note: 'Post-Ram Mandir tourism explosion' },
+      { label: 'Annual Visitors', value: '16 Crore+', note: 'Post-Ram Mandir pilgrimage & tourism surge' },
       { label: 'Land Prices (Core Zone)', value: '₹20K-25K /sqft', note: 'Near temple areas (speculative highs)' },
       { label: 'Airport Capacity', value: '10 Lakh pax/yr', note: 'New international terminal' },
       { label: 'New Road Projects', value: 'Rs 7,400 Cr', note: '4-lane highway network' },
@@ -316,9 +316,9 @@ const cityData = {
 };
 
 const urgencyStyle = {
-  Critical: { background: 'rgba(204,30,0,0.1)', border: '1px solid rgba(204,30,0,0.3)', color: '#cc1e00' },
-  High:     { background: 'rgba(212,64,0,0.08)', border: '1px solid rgba(212,64,0,0.25)', color: '#d44000' },
-  Medium:   { background: 'rgba(120,80,20,0.08)', border: '1px solid rgba(120,80,20,0.2)', color: '#7a5010' },
+  Critical: { background: 'rgba(255,77,0,0.16)', border: '1px solid rgba(255,77,0,0.45)', color: '#FF8A54' },
+  High:     { background: 'rgba(245,158,11,0.14)', border: '1px solid rgba(245,158,11,0.4)', color: '#FBBF24' },
+  Medium:   { background: 'rgba(244,244,240,0.08)', border: '1px solid rgba(244,244,240,0.22)', color: '#D4D4DC' },
 };
 
 const CityLandingPage = () => {
@@ -333,7 +333,7 @@ const CityLandingPage = () => {
   }, [data]);
 
   return (
-    <main style={{ background: 'var(--background)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--background)', minHeight: '100vh' }}>
 
       {/* HERO */}
       <section style={{ position: 'relative', minHeight: '75vh', display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
@@ -512,7 +512,7 @@ const CityLandingPage = () => {
           .city-3col { grid-template-columns: 1fr !important; }
         }
       `}</style>
-    </main>
+    </div>
   );
 };
 

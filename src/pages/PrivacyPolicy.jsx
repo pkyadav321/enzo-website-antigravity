@@ -7,18 +7,15 @@ const PrivacyPolicy = () => {
     document.title = 'Privacy Policy | EnZo Media';
   }, []);
 
-  const sectionStyle = { marginBottom: '3rem' };
-  const headingStyle = { fontFamily: "'Outfit', sans-serif", fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '1rem' };
-  const paraStyle = { fontFamily: "'Inter', sans-serif", fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.8 };
+  const sectionStyle = { marginBottom: '2.5rem' };
+  const headingStyle = { fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.85rem' };
+  const paraStyle = { fontFamily: 'var(--font-body)', fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.8 };
 
   return (
-    <main style={{ background: 'var(--background)', minHeight: '100vh', paddingTop: '80px' }}>
-      <div style={{ maxWidth: '860px', margin: '0 auto', padding: 'clamp(4rem, 8vw, 7rem) 2rem 8rem' }}>
+    <div style={{ background: 'var(--background)', minHeight: '100vh', paddingTop: '80px' }}>
+      <div style={{ maxWidth: '860px', margin: '0 auto', padding: 'clamp(3rem, 6vw, 5.5rem) 1.5rem 6rem' }}>
 
-        <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#666', fontSize: '0.85rem', textDecoration: 'none', marginBottom: '3rem', fontFamily: "'Space Grotesk', sans-serif" }}
-          onMouseEnter={e => e.currentTarget.style.color = '#ff4d00'}
-          onMouseLeave={e => e.currentTarget.style.color = '#666'}
-        >← Back to Home</Link>
+        <Link to="/" className="back-link" style={{ marginTop: 0 }}>← Back to Home</Link>
 
         <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#ff4d00', display: 'block', marginBottom: '1.5rem' }}>Legal</span>
         <h1 style={{ fontFamily: "'Outfit', sans-serif", fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 900, color: 'var(--text-primary)', marginBottom: '1rem', letterSpacing: '-0.03em' }}>Privacy Policy</h1>
@@ -67,7 +64,7 @@ const PrivacyPolicy = () => {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 };
 

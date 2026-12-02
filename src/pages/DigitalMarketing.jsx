@@ -10,7 +10,7 @@ const DigitalMarketing = () => {
   }, []);
 
   return (
-    <main className="sub-page">
+    <div className="sub-page">
       {/* Hero Section */}
       <section className="about-hero">
         <div className="container">
@@ -101,11 +101,8 @@ const DigitalMarketing = () => {
 
       <ClientLogos />
       <Testimonials />
-      
-      <div id="contact">
-        <Contact />
-      </div>
-    </main>
+      <Contact />
+    </div>
   );
 };
 

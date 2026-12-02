@@ -1,196 +1,135 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { servicesData } from '../data/servicesData';
-
-/*
-  ServiceDetail — NO reveal/stagger classes.
-  Content uses mount-based fade-in (opacity transition on load)
-  so it's ALWAYS visible when the page opens.
-*/
 
 const ServiceDetail = () => {
   const { serviceId } = useParams();
   const service = servicesData[serviceId];
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    /* Small delay so transition fires after paint */
-    const t = setTimeout(() => setMounted(true), 80);
-    return () => clearTimeout(t);
-  }, [serviceId]);
 
   if (!service) {
     return (
-      <div style={{ color: 'var(--text-primary)', padding: '200px 2rem', textAlign: 'center' }}>
-        <h2 style={{ marginBottom: '1rem' }}>Service Not Found</h2>
-        <Link to="/" style={{ color: '#ff4d00' }}>← Back to Home</Link>
+      <div className="sub-page" style={{ display: 'flex', alignItems: 'center', minHeight: '75vh' }}>
+        <div className="container" style={{ maxWidth: '600px' }}>
+          <span className="section-label">404 · Service</span>
+          <h1 className="page-title">Service Not Found</h1>
+          <p className="page-description" style={{ marginBottom: '2rem' }}>
+            This service URL does not match an active offering. Browse our full directory of all 10 services instead.
+          </p>
+          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+            <Link to="/services" className="btn-primary">View All 10 Services →</Link>
+            <Link to="/" className="btn-ghost">Back to Home</Link>
+          </div>
+        </div>
       </div>
     );
   }
 
-  /* Reusable fade style — mounts immediately */
-  const fade = (delay = 0) => ({
-    opacity: mounted ? 1 : 0,
-    transform: mounted ? 'translateY(0)' : 'translateY(24px)',
-    transition: `opacity 0.7s ease ${delay}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
-  });
-
   return (
-    <main style={{ background: 'transparent' }}>
-
-      {/* ── HERO ── */}
-      <section style={{
-        minHeight: '80vh',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        textAlign: 'center',
-        padding: '160px 0 80px',
-      }}>
+    <div className="sub-page">
+      {/* Hero */}
+      <section className="section-standard" style={{ borderBottom: '1px solid var(--border-color)' }}>
         <div className="container">
-          <span
-            className="section-label"
-            style={{ display: 'inline-block', ...fade(0) }}
-          >
-            Service Expertise
-          </span>
-
-          <h1
-            style={{
-              fontSize: 'clamp(2.2rem, 5vw, 5rem)',
-              fontWeight: 900,
-              lineHeight: 1.1,
-              letterSpacing: '-0.05em',
-              color: 'var(--text-primary)',
-              marginBottom: '2rem',
-              marginTop: '1rem',
-              ...fade(0.1),
-            }}
-          >
-            {service.title.split(' ').map((word, i) => (
-              <span key={i}>
-                {i % 2 !== 0
-                  ? <span style={{
-                      background: 'linear-gradient(135deg,#ff2200,#ff4d00,#ff8c00)',
-                      WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text', fontStyle: 'normal',
-                    }}>{word} </span>
-                  : word + ' '
-                }
-              </span>
-            ))}
+          <Link to="/services" className="back-link" style={{ marginTop: 0 }}>
+            ← All Services
+          </Link>
+          <span className="section-label">Service {service.num} · {service.tagline}</span>
+          <h1 className="page-title" style={{ maxWidth: '18ch' }}>
+            {service.title}
           </h1>
-
-          <p style={{
-            color: 'var(--text-secondary)', fontSize: '1.25rem', lineHeight: 1.8,
-            maxWidth: '750px', margin: '0 auto 2.5rem',
-            ...fade(0.2),
-          }}>
+          <p className="page-description" style={{ marginBottom: '2rem' }}>
             {service.what}
           </p>
-
-          <div style={{ ...fade(0.3) }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
             <Link to="/#contact" className="btn-primary">
-              Get a Free Consultation ↗
+              Get a Free Consultation
+              <ArrowUpRight size={16} />
+            </Link>
+            <Link to="/gallery" className="btn-ghost">
+              Inspect Our Work
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ── STATS ── */}
-      <section style={{ padding: '60px 0', borderTop: '1px solid var(--border-color)' }}>
-        <div className="container" style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3,1fr)',
-          gap: '3rem',
-          textAlign: 'center',
-          ...fade(0.1),
-        }}>
+      {/* Metrics Strip */}
+      <section className="section-tight" style={{ backgroundColor: 'var(--section-bg)', borderBottom: '1px solid var(--border-color)' }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1.5rem' }}>
           {[
             { val: '95%', label: 'Client Retention' },
-            { val: '2.5×', label: 'Avg Growth Rate' },
-            { val: '50+', label: 'Brands Scaled' },
-          ].map((s, i) => (
-            <div key={i}>
-              <div style={{
-                fontSize: 'clamp(2rem,5vw,3.5rem)', fontWeight: 900,
-                background: 'linear-gradient(135deg,#ff4d00,#ff8c00)',
-                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}>{s.val}</div>
-              <div style={{
-                fontSize: '0.65rem', color: 'var(--text-tertiary)', textTransform: 'uppercase',
-                letterSpacing: '0.15em', marginTop: '0.5rem', fontWeight: 700,
-              }}>{s.label}</div>
+            { val: '3×', label: 'Avg ROI Target' },
+            { val: '7–10d', label: 'Typical Launch Time' },
+            { val: '50+', label: 'Brands Served' },
+          ].map((s) => (
+            <div key={s.label} className="stat-card">
+              <div className="stat-value">{s.val}</div>
+              <div className="stat-label">{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ── WHY & HOW ── */}
-      <section style={{ padding: '100px 0', borderTop: '1px solid var(--border-color)' }}>
+      {/* Rationale & Framework */}
+      <section className="section-standard" style={{ borderBottom: '1px solid var(--border-color)' }}>
         <div className="container">
-          <div className="service-detail-grid" style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '6rem',
-            textAlign: 'left',
-            ...fade(0.15),
-          }}>
-            {/* Left — Why */}
+          <div className="service-detail-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 5fr) minmax(0, 7fr)', gap: '4rem', alignItems: 'start' }}>
             <div>
-              <h2 style={{
-                fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 900,
-                color: 'var(--text-primary)', marginBottom: '2rem',
-              }}>
-                The{' '}
-                <span style={{
-                  background: 'linear-gradient(135deg,#ff2200,#ff4d00,#ff8c00)',
-                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}>Rationale.</span>
+              <span className="section-label">Why It Matters</span>
+              <h2 className="section-heading">
+                The <span className="text-accent">Rationale.</span>
               </h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: 1.9, marginBottom: '2.5rem' }}>
+              <p className="section-subcopy" style={{ marginBottom: '2rem' }}>
                 {service.why}
               </p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
-                {service.deliverables.map((d, i) => (
-                  <div key={i} style={{
-                    display: 'flex', alignItems: 'center', gap: '1rem',
-                    color: 'var(--text-primary)', fontSize: '0.9rem', fontWeight: 600,
-                  }}>
-                    <span style={{ color: '#ff4d00', fontSize: '1.1rem' }}>—</span> {d}
-                  </div>
+
+              <h3 style={{ fontSize: '0.875rem', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-tertiary)', margin: '0 0 1rem' }}>
+                Key Deliverables
+              </h3>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem' }}>
+                {service.deliverables.map((d) => (
+                  <li key={d} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'var(--text-primary)', fontSize: '0.96rem', fontWeight: 500 }}>
+                    <span
+                      style={{
+                        width: '24px',
+                        height: '24px',
+                        borderRadius: '6px',
+                        backgroundColor: 'rgba(255, 77, 0, 0.14)',
+                        color: 'var(--primary-light)',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Check size={14} />
+                    </span>
+                    <span>{d}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            {/* Right — How / Steps */}
             <div>
-              <h2 style={{
-                fontSize: 'clamp(2rem,4vw,3rem)', fontWeight: 900,
-                color: 'var(--text-primary)', marginBottom: '2rem',
-              }}>
-                Our{' '}
-                <span style={{
-                  background: 'linear-gradient(135deg,#ff2200,#ff4d00,#ff8c00)',
-                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}>Framework.</span>
+              <span className="section-label">Execution Model</span>
+              <h2 className="section-heading">
+                Our <span className="text-accent">Framework.</span>
               </h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: 1.9, marginBottom: '2.5rem' }}>
+              <p className="section-subcopy" style={{ marginBottom: '2rem' }}>
                 {service.how}
               </p>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
                 {service.steps.map((step, i) => (
-                  <div key={i} className="card" style={{ padding: '1.75rem' }}>
-                    <div style={{
-                      fontSize: '0.65rem', fontWeight: 800, color: '#ff4d00',
-                      letterSpacing: '0.1em', marginBottom: '0.75rem',
-                    }}>0{i + 1}</div>
-                    <h4 style={{ color: 'var(--text-primary)', marginBottom: '0.5rem', fontSize: '1rem' }}>{step.title}</h4>
-                    <p style={{ fontSize: '0.83rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{step.desc}</p>
+                  <div key={step.title} className="card" style={{ padding: '1.5rem' }}>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary-light)', marginBottom: '0.6rem' }}>
+                      0{i + 1}
+                    </div>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.5rem' }}>
+                      {step.title}
+                    </h3>
+                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
+                      {step.desc}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -199,86 +138,22 @@ const ServiceDetail = () => {
         </div>
       </section>
 
-      {/* ── IMPACT STATEMENT ── */}
-      <section style={{
-        padding: '120px 0',
-        background: 'var(--section-bg)',
-        position: 'relative',
-        overflow: 'hidden',
-        textAlign: 'center',
-      }}>
-        {/* Watermark text */}
-        <div style={{
-          position: 'absolute', top: '50%', left: '50%',
-          transform: 'translate(-50%,-50%)',
-          fontSize: '12vw', fontWeight: 900,
-          color: 'rgba(0,0,0,0.015)',
-          whiteSpace: 'nowrap', pointerEvents: 'none',
-          textTransform: 'uppercase', letterSpacing: '-0.05em',
-        }}>{service.title}</div>
-
-        <div className="container" style={{ position: 'relative', zIndex: 1, ...fade(0.1) }}>
-          <p style={{
-            fontSize: '0.65rem', fontWeight: 800, color: '#ff4d00',
-            letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '2rem',
-          }}>
-            {service.tagline}
-          </p>
-          <h2 style={{
-            fontSize: 'clamp(2rem,5vw,4rem)', fontWeight: 900,
-            color: 'var(--text-primary)', marginBottom: '3rem', lineHeight: 1.2,
-          }}>
-            Turning Potential into{' '}
-            <span style={{
-              background: 'linear-gradient(135deg,#ff2200,#ff4d00,#ff8c00)',
-              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}>Power.</span>
+      {/* Bottom CTA */}
+      <section className="section-standard" style={{ textAlign: 'center', backgroundColor: 'var(--section-bg)' }}>
+        <div className="container" style={{ maxWidth: '680px' }}>
+          <h2 className="section-heading">
+            Ready to scale with <span className="text-accent">{service.title}?</span>
           </h2>
-          <div style={{
-            maxWidth: '820px', margin: '0 auto',
-            padding: '3.5rem',
-            border: '1px solid var(--border-color)',
-            borderRadius: '32px',
-            background: 'var(--card-bg)',
-            backdropFilter: 'blur(20px)',
-          }}>
-            <p style={{ fontSize: '1.3rem', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-              We don't just provide {service.title} services — we build compounding growth engines.
-              Every campaign is a calculated step toward market dominance.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section style={{
-        padding: '100px 0',
-        textAlign: 'center',
-        borderTop: '1px solid var(--border-color)',
-        ...fade(0.1),
-      }}>
-        <div className="container">
-          <h2 style={{
-            fontSize: 'clamp(2rem,5vw,3.5rem)', fontWeight: 900,
-            marginBottom: '1.5rem', color: 'var(--text-primary)',
-          }}>
-            Ready to Scale{' '}
-            <span style={{
-              background: 'linear-gradient(135deg,#ff2200,#ff4d00,#ff8c00)',
-              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}>{service.title}?</span>
-          </h2>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem', fontSize: '1rem' }}>
-            Book a free 30-minute strategy call with our team.
+          <p className="section-subcopy" style={{ margin: '0 auto 2rem' }}>
+            Book a free 30-minute strategy session to review scope, timelines, and expected ROI.
           </p>
           <Link to="/#contact" className="btn-primary">
-            Book a Strategy Call ↗
+            Book a Strategy Call
+            <ArrowUpRight size={16} />
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 
