@@ -10,11 +10,8 @@ const SERVICE_OPTIONS = [
   'Product / AI Shoot',
 ];
 
-const BUDGET_OPTIONS = ['₹8k–15k/mo', '₹15k–30k/mo', '₹30k+/mo', 'One-Time Project'];
-
 const Contact = () => {
   const [selectedServices, setSelectedServices] = useState(['Performance Ads']);
-  const [selectedBudget, setSelectedBudget] = useState('₹15k–30k/mo');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -176,10 +173,9 @@ const Contact = () => {
                   <input type="hidden" name="_subject" value="New Qualified Inquiry — The Enzo Media" />
                   <input type="hidden" name="_template" value="table" />
                   <input type="hidden" name="services_needed" value={selectedServices.join(', ')} />
-                  <input type="hidden" name="budget_range" value={selectedBudget} />
 
                   {/* Sharp 0px Swiss Scope Toggle Grid (3x2 Balanced Grid, WCAG AA #D12216 Active) */}
-                  <div style={{ marginBottom: '1.25rem' }}>
+                  <div style={{ marginBottom: '1.6rem' }}>
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#A1A1AA', marginBottom: '0.65rem' }}>
                       [01 · Scope]
                     </div>
@@ -208,41 +204,6 @@ const Contact = () => {
                             }}
                           >
                             {service}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Sharp 0px PPT-Aligned Budget Selector */}
-                  <div style={{ marginBottom: '1.35rem' }}>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#A1A1AA', marginBottom: '0.65rem' }}>
-                      [02 · Monthly or Project Budget]
-                    </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                      {BUDGET_OPTIONS.map((budget) => {
-                        const active = selectedBudget === budget;
-                        return (
-                          <button
-                            key={budget}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => setSelectedBudget(budget)}
-                            style={{
-                              padding: '0.48rem 0.85rem',
-                              borderRadius: '0px',
-                              fontFamily: 'var(--font-mono)',
-                              fontSize: '0.76rem',
-                              fontWeight: 600,
-                              letterSpacing: '0.03em',
-                              cursor: 'pointer',
-                              border: `1px solid ${active ? '#FFFFFF' : 'rgba(255, 255, 255, 0.24)'}`,
-                              backgroundColor: active ? '#FFFFFF' : 'transparent',
-                              color: active ? '#09090B' : '#D4D4D8',
-                              transition: 'all 0.18s ease',
-                            }}
-                          >
-                            {budget}
                           </button>
                         );
                       })}
