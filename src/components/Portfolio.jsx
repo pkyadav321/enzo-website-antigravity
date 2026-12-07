@@ -6,6 +6,7 @@ import {
   useMotionValue,
   useSpring,
   useTransform,
+  useScroll,
   useReducedMotion,
 } from 'framer-motion';
 import { X, ArrowUpRight, ArrowLeft, ArrowRight, Layers } from 'lucide-react';
@@ -209,27 +210,28 @@ const CAMPAIGNS = [
 ];
 
 const EASE_CINEMA = [0.22, 1, 0.36, 1];
+const AUTOPLAY_MS = 5600;
 
 const deckVariants = {
   enter: (dir) => ({
     opacity: 0,
-    x: dir > 0 ? 110 : -110,
+    x: dir > 0 ? 120 : -120,
     scale: 0.9,
-    rotateY: dir > 0 ? 18 : -18,
+    rotateY: dir > 0 ? 22 : -22,
   }),
   center: {
     opacity: 1,
     x: 0,
     scale: 1,
     rotateY: 0,
-    transition: { duration: 0.56, ease: EASE_CINEMA },
+    transition: { duration: 0.62, ease: EASE_CINEMA },
   },
   exit: (dir) => ({
     opacity: 0,
-    x: dir > 0 ? -110 : 110,
+    x: dir > 0 ? -120 : 120,
     scale: 0.88,
-    rotateY: dir > 0 ? -18 : 18,
-    transition: { duration: 0.4, ease: EASE_CINEMA },
+    rotateY: dir > 0 ? -22 : 22,
+    transition: { duration: 0.38, ease: EASE_CINEMA },
   }),
 };
 
@@ -239,7 +241,9 @@ const Portfolio = () => {
   const [stageHovered, setStageHovered] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerShotIdx, setDrawerShotIdx] = useState(0);
+  const [inView, setInView] = useState(false);
   const [isDesktop, setIsDesktop] = useState(typeof window !== 'undefined' ? window.innerWidth >= 1024 : true);
+  const sectionRef = useRef(null);
   const touchStartX = useRef(null);
   const prefersReduced = useReducedMotion();
 
@@ -250,23 +254,57 @@ const Portfolio = () => {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  /* Detect when Portfolio is visible to drive auto-play reel cleanly */
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => setInView(Boolean(entries[0]?.isIntersecting)),
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  /* Auto-advance cinema reel when visible, unhovered & drawer closed */
+  const autoPlayActive = inView && !stageHovered && !drawerOpen && !prefersReduced;
+  useEffect(() => {
+    if (!autoPlayActive) return undefined;
+    const timer = window.setTimeout(() => {
+      setDirection(1);
+      setActiveIdx((prev) => (prev + 1) % CAMPAIGNS.length);
+    }, AUTOPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [autoPlayActive, activeIdx]);
+
   const current = CAMPAIGNS[activeIdx];
   const isLandscape = current.orientation === 'landscape';
   const hasThreeShots = current.shots.length >= 3;
 
-  /* 3D Perspective Tilt Physics */
+  /* Scroll-Driven Editorial Parallax */
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const scrollGhostX = useTransform(scrollYProgress, [0, 1], [-48, 48]);
+  const scrollDeckY = useTransform(scrollYProgress, [0, 0.5, 1], [32, 0, -24]);
+
+  /* 3D Perspective Tilt & Multi-Depth Mouse Parallax Physics */
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
-  const smoothX = useSpring(pointerX, { stiffness: 115, damping: 22, mass: 0.45 });
-  const smoothY = useSpring(pointerY, { stiffness: 115, damping: 22, mass: 0.45 });
+  const smoothX = useSpring(pointerX, { stiffness: 120, damping: 20, mass: 0.42 });
+  const smoothY = useSpring(pointerY, { stiffness: 120, damping: 20, mass: 0.42 });
 
-  const stageRotateY = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
-  const stageRotateX = useTransform(smoothY, [-0.5, 0.5], [7, -7]);
-  const ghostShiftX = useTransform(smoothX, [-0.5, 0.5], [22, -22]);
+  const stageRotateY = useTransform(smoothX, [-0.5, 0.5], [-12, 12]);
+  const stageRotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
+  const ghostShiftX = useTransform(smoothX, [-0.5, 0.5], [28, -28]);
+  const combinedGhostX = useTransform([ghostShiftX, scrollGhostX], ([mx, sx]) => mx + sx);
+  const spotlightShiftX = useTransform(smoothX, [-0.5, 0.5], [-90, 90]);
+  const spotlightShiftY = useTransform(smoothY, [-0.5, 0.5], [-55, 55]);
   const sheenBg = useTransform(
     [smoothX, smoothY],
     ([vx, vy]) =>
-      `radial-gradient(circle at ${50 + vx * 60}% ${50 + vy * 60}%, rgba(255,255,255,0.16), transparent 58%)`
+      `radial-gradient(circle at ${50 + vx * 65}% ${50 + vy * 65}%, rgba(255,255,255,0.2), transparent 56%)`
   );
 
   const handleStageMouseMove = (e) => {
@@ -322,16 +360,16 @@ const Portfolio = () => {
 
   const activeShot = current.shots[drawerShotIdx] || current.shots[0];
 
-  /* Computed 3D Wing Transforms — ALWAYS Opaque (opacity: 1) so Ghost Text NEVER Bleeds Through */
+  /* Computed 3D Wing Transforms — Fan Out Dynamically on Hover & Switch */
   const leftWingAnim = isDesktop
     ? {
         x: isLandscape
-          ? stageHovered && !prefersReduced ? '-64%' : '-56%'
-          : stageHovered && !prefersReduced ? '-82%' : '-72%',
-        y: stageHovered && !prefersReduced ? 10 : 18,
-        rotateY: isLandscape ? 18 : stageHovered && !prefersReduced ? 24 : 20,
-        rotateZ: isLandscape ? -3.5 : stageHovered && !prefersReduced ? -6 : -4.5,
-        scale: stageHovered && !prefersReduced ? 0.8 : 0.76,
+          ? stageHovered && !prefersReduced ? '-68%' : '-56%'
+          : stageHovered && !prefersReduced ? '-86%' : '-72%',
+        y: stageHovered && !prefersReduced ? 6 : 18,
+        rotateY: isLandscape ? 20 : stageHovered && !prefersReduced ? 26 : 20,
+        rotateZ: isLandscape ? -4 : stageHovered && !prefersReduced ? -7 : -4.5,
+        scale: stageHovered && !prefersReduced ? 0.82 : 0.76,
       }
     : {
         x: '-26%',
@@ -345,20 +383,20 @@ const Portfolio = () => {
     ? hasThreeShots
       ? {
           x: isLandscape
-            ? stageHovered && !prefersReduced ? '64%' : '56%'
-            : stageHovered && !prefersReduced ? '82%' : '72%',
-          y: stageHovered && !prefersReduced ? 10 : 18,
-          rotateY: isLandscape ? -18 : stageHovered && !prefersReduced ? -24 : -20,
-          rotateZ: isLandscape ? 3.5 : stageHovered && !prefersReduced ? 6 : 4.5,
-          scale: stageHovered && !prefersReduced ? 0.8 : 0.76,
+            ? stageHovered && !prefersReduced ? '68%' : '56%'
+            : stageHovered && !prefersReduced ? '86%' : '72%',
+          y: stageHovered && !prefersReduced ? 6 : 18,
+          rotateY: isLandscape ? -20 : stageHovered && !prefersReduced ? -26 : -20,
+          rotateZ: isLandscape ? 4 : stageHovered && !prefersReduced ? 7 : 4.5,
+          scale: stageHovered && !prefersReduced ? 0.82 : 0.76,
         }
       : {
           /* Balanced 2-shot sculptural composition (centered pair weight) */
-          x: stageHovered && !prefersReduced ? '46%' : '38%',
-          y: stageHovered && !prefersReduced ? 12 : 18,
-          rotateY: stageHovered && !prefersReduced ? -16 : -13,
-          rotateZ: stageHovered && !prefersReduced ? 5.5 : 4,
-          scale: stageHovered && !prefersReduced ? 0.86 : 0.82,
+          x: stageHovered && !prefersReduced ? '49%' : '38%',
+          y: stageHovered && !prefersReduced ? 8 : 18,
+          rotateY: stageHovered && !prefersReduced ? -18 : -13,
+          rotateZ: stageHovered && !prefersReduced ? 6.5 : 4,
+          scale: stageHovered && !prefersReduced ? 0.88 : 0.82,
         }
     : {
         x: '26%',
@@ -370,6 +408,7 @@ const Portfolio = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="portfolio"
       className="cinema-portfolio-section swiss-grid-dark"
       aria-label="Selected Work Cinema Showcase"
@@ -381,35 +420,66 @@ const Portfolio = () => {
         borderTop: '1px solid var(--obsidian-rule)',
       }}
     >
-      {/* Layer 0: Dynamic Brand-Tinted Ambient Cinema Spotlight */}
+      {/* Layer 0: Dynamic Cursor-Tracking & Breathing Brand Spotlight */}
       <motion.div
         aria-hidden="true"
         animate={{
-          background: `radial-gradient(ellipse 56% 52% at 50% 48%, ${current.ambientGlow}, rgba(9, 9, 11, 0) 74%)`,
+          background: `radial-gradient(ellipse 58% 54% at 50% 48%, ${current.ambientGlow}, rgba(9, 9, 11, 0) 74%)`,
+          scale: prefersReduced ? 1 : [1, 1.07, 1],
         }}
-        transition={{ duration: 0.75, ease: EASE_CINEMA }}
+        transition={{
+          background: { duration: 0.75, ease: EASE_CINEMA },
+          scale: { duration: 7.5, repeat: Infinity, ease: 'easeInOut' },
+        }}
         style={{
           position: 'absolute',
-          inset: 0,
+          inset: '-10%',
+          x: isDesktop && !prefersReduced ? spotlightShiftX : 0,
+          y: isDesktop && !prefersReduced ? spotlightShiftY : 0,
           pointerEvents: 'none',
           zIndex: 0,
         }}
       />
 
-      {/* Main 100svh Cinema Theater Layout */}
+      {/* Main Cinema Theater Layout */}
       <div className="container cinema-theater-frame" style={{ position: 'relative', zIndex: 2 }}>
-        {/* LAYER 1: Top Cinema Header & Interactive Brand Rail */}
-        <div className="cinema-top-rail">
+        {/* LAYER 1: Top Cinema Header & Interactive Brand Rail + Live Auto-Play Laser Bar */}
+        <div className="cinema-top-rail" style={{ position: 'relative' }}>
           <div className="cinema-top-meta-row">
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.65rem' }}>
               <span className="bracket-label" style={{ color: 'var(--accent-on-dark)' }}>
                 [01 · Selected Work]
               </span>
+              {/* Swiss Split-Flap Vertical Odometer Counter */}
               <span
-                className="tabular-nums"
-                style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.2rem', color: 'var(--ink-light)', lineHeight: 1 }}
+                style={{
+                  display: 'inline-block',
+                  overflow: 'hidden',
+                  height: '1.25rem',
+                  verticalAlign: 'bottom',
+                }}
               >
-                {current.num}
+                <AnimatePresence mode="wait" custom={direction}>
+                  <motion.span
+                    key={current.num}
+                    custom={direction}
+                    initial={prefersReduced ? { opacity: 0 } : { y: direction > 0 ? '110%' : '-110%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    exit={prefersReduced ? { opacity: 0 } : { y: direction > 0 ? '-110%' : '110%', opacity: 0 }}
+                    transition={{ duration: 0.34, ease: EASE_CINEMA }}
+                    className="tabular-nums"
+                    style={{
+                      display: 'inline-block',
+                      fontFamily: 'var(--font-display)',
+                      fontWeight: 700,
+                      fontSize: '1.2rem',
+                      color: 'var(--ink-light)',
+                      lineHeight: 1.05,
+                    }}
+                  >
+                    {current.num}
+                  </motion.span>
+                </AnimatePresence>
               </span>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--ink-light-muted)' }}>
                 / 0{CAMPAIGNS.length}
@@ -465,9 +535,30 @@ const Portfolio = () => {
             </Link>
             <span className="swiss-corner-tri is-light" aria-hidden="true" />
           </div>
+
+          {/* Live Vermilion Auto-Play Progress Hairline (Pauses on Hover / Drawer) */}
+          {autoPlayActive && (
+            <motion.div
+              key={`progress-${activeIdx}`}
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: AUTOPLAY_MS / 1000, ease: 'linear' }}
+              style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                bottom: -1,
+                height: '1px',
+                backgroundColor: '#E52B1E',
+                transformOrigin: 'left center',
+                pointerEvents: 'none',
+              }}
+            />
+          )}
         </div>
 
-        {/* LAYER 2: Center Interactive 3D Depth Stage + Dynamic-Fit Kinetic Ghost Wordmark */}
+        {/* LAYER 2: Center Interactive 3D Depth Stage + Scroll-Parallax Kinetic Ghost Wordmark */}
         <div
           className="cinema-stage-arena"
           onMouseEnter={() => setStageHovered(true)}
@@ -476,17 +567,17 @@ const Portfolio = () => {
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          {/* Giant Kinetic Background Typography Dynamically Sized to Stay Inside Safe Margins */}
+          {/* Giant Kinetic Background Typography Gliding with Scroll + Pointer Parallax */}
           <div aria-hidden="true" className="cinema-ghost-backdrop">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.ghostWord}
-                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.97 }}
+                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -20, scale: 1.02 }}
-                transition={{ duration: 0.5, ease: EASE_CINEMA }}
+                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -24, scale: 1.03 }}
+                transition={{ duration: 0.55, ease: EASE_CINEMA }}
                 style={{
-                  x: prefersReduced || !isDesktop ? 0 : ghostShiftX,
+                  x: prefersReduced ? 0 : isDesktop ? combinedGhostX : scrollGhostX,
                   fontSize: current.ghostSize,
                   letterSpacing: current.ghostTracking,
                 }}
@@ -497,8 +588,11 @@ const Portfolio = () => {
             </AnimatePresence>
           </div>
 
-          {/* 3D Perspective Deck Container */}
-          <div className="cinema-perspective-wrap">
+          {/* 3D Perspective Deck Container with Scroll Elevation */}
+          <motion.div
+            className="cinema-perspective-wrap"
+            style={{ y: prefersReduced ? 0 : scrollDeckY }}
+          >
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={current.num}
@@ -519,7 +613,7 @@ const Portfolio = () => {
                   height: '100%',
                 }}
               >
-                {/* Wing Plate LEFT (Interactive Button on Desktop; Decorative Depth Layer on Mobile for 100% Touch-Target A11y) */}
+                {/* Wing Plate LEFT — Staggered Spring Fan-Out from Behind Center Card */}
                 {hasThreeShots && (
                   isDesktop ? (
                     <motion.button
@@ -527,8 +621,9 @@ const Portfolio = () => {
                       onClick={() => openDrawer(1)}
                       aria-label={`Inspect ${current.client}: ${current.shots[1].label}`}
                       className={`cinema-wing-card cinema-wing-left ${isLandscape ? 'is-landscape' : ''} ${stageHovered ? 'is-stage-hovered' : ''}`}
+                      initial={prefersReduced ? false : { x: '0%', y: 24, rotateY: 0, rotateZ: 0, scale: 0.72 }}
                       animate={leftWingAnim}
-                      transition={{ duration: 0.45, ease: EASE_CINEMA }}
+                      transition={{ type: 'spring', stiffness: 155, damping: 22, delay: stageHovered ? 0 : 0.08 }}
                       style={{ translateZ: -70 }}
                     >
                       <img
@@ -545,8 +640,9 @@ const Portfolio = () => {
                     <motion.div
                       aria-hidden="true"
                       className={`cinema-wing-card cinema-wing-left ${isLandscape ? 'is-landscape' : ''}`}
+                      initial={prefersReduced ? false : { x: '0%', y: 16, rotateY: 0, rotateZ: 0, scale: 0.78 }}
                       animate={leftWingAnim}
-                      transition={{ duration: 0.45, ease: EASE_CINEMA }}
+                      transition={{ duration: 0.55, delay: 0.08, ease: EASE_CINEMA }}
                       style={{ translateZ: -70 }}
                     >
                       <img
@@ -562,7 +658,7 @@ const Portfolio = () => {
                   )
                 )}
 
-                {/* Wing Plate RIGHT (Interactive Button on Desktop; Decorative Depth Layer on Mobile) */}
+                {/* Wing Plate RIGHT — Staggered Spring Fan-Out */}
                 {current.shots.length >= 2 && (
                   isDesktop ? (
                     <motion.button
@@ -570,8 +666,9 @@ const Portfolio = () => {
                       onClick={() => openDrawer(hasThreeShots ? 2 : 1)}
                       aria-label={`Inspect ${current.client}: ${current.shots[hasThreeShots ? 2 : 1].label}`}
                       className={`cinema-wing-card cinema-wing-right ${isLandscape ? 'is-landscape' : ''} ${stageHovered ? 'is-stage-hovered' : ''}`}
+                      initial={prefersReduced ? false : { x: '0%', y: 24, rotateY: 0, rotateZ: 0, scale: 0.72 }}
                       animate={rightWingAnim}
-                      transition={{ duration: 0.45, ease: EASE_CINEMA }}
+                      transition={{ type: 'spring', stiffness: 155, damping: 22, delay: stageHovered ? 0 : 0.14 }}
                       style={{ translateZ: -65 }}
                     >
                       <img
@@ -588,8 +685,9 @@ const Portfolio = () => {
                     <motion.div
                       aria-hidden="true"
                       className={`cinema-wing-card cinema-wing-right ${isLandscape ? 'is-landscape' : ''}`}
+                      initial={prefersReduced ? false : { x: '0%', y: 16, rotateY: 0, rotateZ: 0, scale: 0.78 }}
                       animate={rightWingAnim}
-                      transition={{ duration: 0.45, ease: EASE_CINEMA }}
+                      transition={{ duration: 0.55, delay: 0.14, ease: EASE_CINEMA }}
                       style={{ translateZ: -65 }}
                     >
                       <img
@@ -605,27 +703,38 @@ const Portfolio = () => {
                   )
                 )}
 
-                {/* CENTER HERO 3D PLATE */}
+                {/* CENTER HERO 3D PLATE — Subtle Suspended Levitation + Hover Lift */}
                 <motion.button
                   type="button"
                   onClick={() => openDrawer(0)}
                   aria-label={`Open ${current.client} full campaign (${current.shots.length} creatives)`}
                   className={`cinema-hero-card ${isLandscape ? 'is-landscape' : ''}`}
                   animate={{
-                    scale: stageHovered && isDesktop && !prefersReduced ? 1.024 : 1,
+                    scale: stageHovered && isDesktop && !prefersReduced ? 1.03 : 1,
                     x: isDesktop && !hasThreeShots ? '-22%' : '0%',
+                    y: !prefersReduced && !stageHovered ? [0, -6, 0] : 0,
                     rotateZ: isDesktop && !hasThreeShots ? -1.8 : 0,
                   }}
-                  transition={{ duration: 0.42, ease: EASE_CINEMA }}
+                  transition={{
+                    scale: { duration: 0.4, ease: EASE_CINEMA },
+                    x: { duration: 0.45, ease: EASE_CINEMA },
+                    rotateZ: { duration: 0.45, ease: EASE_CINEMA },
+                    y: !prefersReduced && !stageHovered
+                      ? { duration: 4.8, repeat: Infinity, ease: 'easeInOut' }
+                      : { duration: 0.35, ease: EASE_CINEMA },
+                  }}
                   style={{ translateZ: 55 }}
                 >
-                  <img
+                  <motion.img
                     src={current.shots[0].src}
                     alt={current.shots[0].alt}
                     width={isLandscape ? '800' : '640'}
                     height={isLandscape ? '600' : '800'}
                     loading="eager"
                     decoding="async"
+                    initial={prefersReduced ? false : { scale: 1.09 }}
+                    animate={{ scale: stageHovered && isDesktop && !prefersReduced ? 1.04 : 1 }}
+                    transition={{ duration: 0.72, ease: EASE_CINEMA }}
                     style={{
                       width: '100%',
                       height: '100%',
@@ -667,19 +776,20 @@ const Portfolio = () => {
                 </motion.button>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
 
-        {/* LAYER 3: Ultra-Minimal Single-Line Architectural Footer */}
+        {/* LAYER 3: Ultra-Minimal Single-Line Architectural Footer with Masked Slide Reveal */}
         <div className="cinema-minimal-footer">
-          <div className="cinema-minimal-left">
-            <AnimatePresence mode="wait">
+          <div className="cinema-minimal-left" style={{ overflow: 'hidden' }}>
+            <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={current.num}
-                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                custom={direction}
+                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: direction > 0 ? 18 : -18 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: EASE_CINEMA }}
+                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: direction > 0 ? -18 : 18 }}
+                transition={{ duration: 0.34, ease: EASE_CINEMA }}
                 className="cinema-minimal-title-row"
               >
                 <h2 className="cinema-client-title">{current.client}</h2>
