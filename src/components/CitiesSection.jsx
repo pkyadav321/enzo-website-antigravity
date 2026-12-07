@@ -42,8 +42,24 @@ const cities = [
 ];
 
 const CitiesSection = () => (
-  <section id="cities" className="band-dark section-breather">
+  <section id="cities" className="band-dark swiss-grid-dark section-breather">
     <div className="container">
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          paddingBottom: '1rem',
+          marginBottom: 'clamp(1.75rem, 3vw, 2.5rem)',
+          borderBottom: '1px solid var(--obsidian-rule)',
+        }}
+      >
+        <span className="bracket-label" style={{ color: 'var(--accent-on-dark)' }}>
+          [05 · Regional Presence]
+        </span>
+        <span className="swiss-corner-tri is-light" aria-hidden="true" />
+      </div>
+
       <div
         style={{
           display: 'flex',
@@ -51,21 +67,18 @@ const CitiesSection = () => (
           alignItems: 'flex-end',
           flexWrap: 'wrap',
           gap: '1.5rem',
-          marginBottom: 'clamp(2.5rem, 4.5vw, 4rem)',
+          marginBottom: 'clamp(2.5rem, 4.5vw, 3.75rem)',
         }}
       >
-        <div>
-          <span className="section-label">Regional Presence</span>
-          <h2 className="editorial-h2">
-            Local roots. <span className="serif-italic text-accent">National reach.</span>
-          </h2>
-        </div>
+        <h2 className="editorial-h2" style={{ color: '#FFFFFF' }}>
+          Local Roots. <span style={{ color: '#FF5938' }}>National Reach.</span>
+        </h2>
         <p className="section-subcopy" style={{ margin: 0, maxWidth: '42ch' }}>
           Deep ground context across Eastern UP paired with performance standards built for Delhi NCR competition.
         </p>
       </div>
 
-      {/* Sharp 0px Architectural 2x2 Grid — ZERO rounded cards, ZERO blurry glass pills */}
+      {/* Sharp 0px Architectural 2x2 Grid */}
       <div className="cities-editorial-grid">
         {cities.map((c) => (
           <Link key={c.id} to={c.path} className="city-frame">
@@ -83,7 +96,7 @@ const CitiesSection = () => (
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                filter: 'grayscale(22%) contrast(1.06)',
+                filter: 'grayscale(26%) contrast(1.06)',
                 transition: 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease',
               }}
             />
@@ -94,15 +107,15 @@ const CitiesSection = () => (
                 position: 'absolute',
                 inset: 0,
                 background:
-                  'linear-gradient(to bottom, rgba(10,10,9,0.52) 0%, rgba(10,10,9,0.18) 38%, rgba(10,10,9,0.78) 72%, rgba(10,10,9,0.95) 100%)',
+                  'linear-gradient(to bottom, rgba(9,9,11,0.56) 0%, rgba(9,9,11,0.22) 38%, rgba(9,9,11,0.82) 72%, rgba(9,9,11,0.96) 100%)',
               }}
             />
 
             <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: '#E6E2D8' }}>
-                {c.num} — {c.sub}
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', fontWeight: 600, color: '#E4E4E7' }}>
+                [{c.num} · {c.sub}]
               </span>
-              <ArrowUpRight size={20} color="#F2EFE9" className="city-arrow" />
+              <ArrowUpRight size={20} color="#FFFFFF" className="city-arrow" />
             </div>
 
             <div style={{ position: 'relative', zIndex: 1 }}>
@@ -111,14 +124,14 @@ const CitiesSection = () => (
                   margin: '0 0 0.45rem',
                   fontFamily: 'var(--font-display)',
                   fontSize: 'clamp(1.75rem, 2.8vw, 2.5rem)',
-                  fontWeight: 500,
-                  color: '#F2EFE9',
+                  fontWeight: 700,
+                  color: '#FFFFFF',
                   lineHeight: 1.05,
                 }}
               >
                 {c.name}
               </h3>
-              <p style={{ margin: 0, fontSize: '0.94rem', color: '#D6D2C9', maxWidth: '38ch' }}>
+              <p style={{ margin: 0, fontSize: '0.94rem', color: '#D4D4D8', maxWidth: '38ch' }}>
                 {c.role}
               </p>
             </div>
@@ -144,7 +157,7 @@ const CitiesSection = () => (
         flex-direction: column;
         justify-content: space-between;
         text-decoration: none;
-        background-color: var(--obsidian);
+        background-color: #09090B;
       }
       .city-frame:hover .city-frame-img {
         transform: scale(1.045);
@@ -152,7 +165,7 @@ const CitiesSection = () => (
       }
       .city-frame:hover .city-arrow {
         transform: translate(3px, -3px);
-        color: var(--accent-on-dark);
+        color: #FF5938;
       }
       .city-arrow {
         transition: transform 0.25s ease, color 0.25s ease;

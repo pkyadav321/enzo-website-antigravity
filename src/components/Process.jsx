@@ -1,35 +1,76 @@
 import React from 'react';
 
-const steps = [
+const WEEKS = [
   {
     num: '01',
-    timing: 'Days 1–3',
-    title: 'Discovery Audit',
-    desc: 'We inspect your existing ad accounts, website drop-offs, Google Maps visibility, and competitor positioning to locate immediate leaks.',
+    weekTag: 'WEEK 01',
+    daysTag: '[Days 01–07]',
+    title: 'Planning & Audit',
+    items: [
+      'Deep ad account, website & Google Maps leak audit',
+      'Competitor & regional audience mapping',
+      'Monthly content & campaign calendar lock',
+    ],
+    gate: 'GATE · STRATEGY APPROVAL',
   },
   {
     num: '02',
-    timing: 'Days 4–6',
-    title: 'Growth Blueprint',
-    desc: 'A channel plan mapped to your city, ticket size, and monthly budget — locking exact target cost-per-lead before spending a rupee.',
+    weekTag: 'WEEK 02',
+    daysTag: '[Days 08–14]',
+    title: 'Creation & Shoots',
+    items: [
+      'Hook scripting, product/AI shoots & studio design',
+      'Landing page conversion polish & pixel setup',
+      'Client review batch before a rupee is spent',
+    ],
+    gate: 'GATE · CREATIVE SIGN-OFF',
   },
   {
     num: '03',
-    timing: 'Week 2',
-    title: 'Production & Launch',
-    desc: 'Scripts, visual creatives, landing page polish, and pixel tracking deployed together as one coherent launch.',
+    weekTag: 'WEEK 03',
+    daysTag: '[Days 15–21]',
+    title: 'Publishing & Launch',
+    items: [
+      'Structured Meta, Google & Reels rollouts',
+      'WhatsApp & lead-form routing verification',
+      'Daily CPL & hook-rate monitoring',
+    ],
+    gate: 'GATE · LIVE TRACKING',
   },
   {
     num: '04',
-    timing: 'Weekly Loop',
-    title: 'Compound & Scale',
-    desc: 'We cut losing creatives early, refresh winning angles every cycle, and concentrate spend on profitable acquisition.',
+    weekTag: 'WEEK 04',
+    daysTag: '[Days 22–28]',
+    title: 'Review & Scale',
+    items: [
+      'Cut non-performing creatives early',
+      'Double down on winning offers & audiences',
+      'Transparent monthly ROI & next-cycle roadmap',
+    ],
+    gate: 'GATE · ROI REPORT',
   },
 ];
 
 const Process = () => (
-  <section id="process" className="band-light section-standard">
-    <div className="container">
+  <section id="process" className="band-light" style={{ borderBottom: '1px solid #E4E4E7' }}>
+    {/* Pure White Header Block */}
+    <div className="container" style={{ paddingTop: 'clamp(4rem, 6vw, 6rem)', paddingBottom: 'clamp(2.25rem, 4vw, 3.25rem)' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          paddingBottom: '1rem',
+          marginBottom: 'clamp(1.75rem, 3vw, 2.5rem)',
+          borderBottom: '1px solid #E4E4E7',
+        }}
+      >
+        <span className="bracket-label" style={{ color: '#D12216' }}>
+          [04 · 28-Day Operating Cycle]
+        </span>
+        <span className="swiss-corner-tri" aria-hidden="true" />
+      </div>
+
       <div
         style={{
           display: 'flex',
@@ -37,58 +78,172 @@ const Process = () => (
           alignItems: 'flex-end',
           flexWrap: 'wrap',
           gap: '1.5rem',
-          marginBottom: 'clamp(2.5rem, 4.5vw, 4rem)',
         }}
       >
-        <div>
-          <span className="section-label">Method</span>
-          <h2 className="editorial-h2">
-            From audit to scale in <span className="serif-italic text-accent">four beats.</span>
-          </h2>
-        </div>
-        <p className="section-subcopy" style={{ margin: 0, maxWidth: '40ch' }}>
-          Zero bloated retainers. Clear deliverables every single week.
+        <h2 className="editorial-h2" style={{ color: '#09090B' }}>
+          How Every Month <span style={{ color: '#E52B1E' }}>Runs.</span>
+        </h2>
+        <p className="section-subcopy" style={{ margin: 0, maxWidth: '42ch' }}>
+          Zero bloated retainers or guesswork. A disciplined 4-week operating rhythm with clear approval gates every single cycle.
         </p>
       </div>
+    </div>
 
-      {/* Pure Editorial Serif-Numbered Grid — ZERO Boxes, ZERO Icons */}
-      <div className="process-editorial-grid">
-        {steps.map((s) => (
-          <article
-            key={s.num}
-            style={{
-              padding: '2rem 1.5rem 2rem 0',
-              borderTop: '1px solid var(--bone-rule-strong)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '1.25rem',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+    {/* Exact Slide 04 Full-Bleed Luminous Timeline Rail — Pixel-Aligned to the 4 Columns Below */}
+    <div
+      className="luminous-zone process-rail-band"
+      aria-hidden="true"
+      style={{
+        borderTop: '1px solid #09090B',
+        borderBottom: '1px solid #09090B',
+        paddingBlock: 'clamp(1.65rem, 2.6vw, 2.25rem)',
+      }}
+    >
+      <div className="container" style={{ position: 'relative' }}>
+        {/* Horizontal Connecting Line across Desktop Nodes */}
+        <div
+          className="process-rail-line"
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: 'clamp(1.25rem, 0.6rem + 3vw, 3.75rem)',
+            right: 'clamp(1.25rem, 0.6rem + 3vw, 3.75rem)',
+            height: '1px',
+            backgroundColor: 'rgba(255, 255, 255, 0.28)',
+            transform: 'translateY(-50%)',
+            zIndex: 0,
+          }}
+        />
+
+        <div className="process-rail-nodes" style={{ position: 'relative', zIndex: 1 }}>
+          {WEEKS.map((w, idx) => (
+            <div
+              key={w.num}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.85rem',
+                paddingLeft: idx === 0 ? 0 : 'clamp(1.25rem, 2vw, 1.85rem)',
+                paddingRight: 'clamp(1.25rem, 2vw, 1.85rem)',
+              }}
+            >
               <span
                 className="tabular-nums"
                 style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontStyle: 'italic',
-                  fontSize: 'clamp(2.6rem, 3.8vw, 3.6rem)',
-                  lineHeight: 0.9,
-                  color: 'var(--ink-dark)',
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '50%',
+                  backgroundColor: '#FFFFFF',
+                  color: '#09090B',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.88rem',
+                  fontWeight: 700,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  border: '2px solid rgba(255, 255, 255, 0.45)',
                 }}
               >
-                {s.num}
+                {w.num}
               </span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--ink-dark-muted)' }}>
-                {s.timing}
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.76rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.1em',
+                  color: '#FFFFFF',
+                  backgroundColor: 'rgba(9, 9, 11, 0.52)',
+                  padding: '0.28rem 0.65rem',
+                  border: '1px solid rgba(255, 255, 255, 0.22)',
+                }}
+              >
+                {w.weekTag}
               </span>
             </div>
+          ))}
+        </div>
+      </div>
+    </div>
 
+    {/* 4 Crisp Pure-White Swiss Columns Divided by 1px Hairlines */}
+    <div className="container" style={{ paddingBottom: 'clamp(4rem, 6vw, 6rem)' }}>
+      <div className="process-editorial-grid">
+        {WEEKS.map((w, idx) => (
+          <article
+            key={w.num}
+            className="process-week-col"
+            style={{
+              padding: 'clamp(2rem, 3vw, 2.75rem) clamp(1.25rem, 2vw, 1.85rem)',
+              paddingLeft: idx === 0 ? 0 : 'clamp(1.25rem, 2vw, 1.85rem)',
+              borderLeft: idx === 0 ? 'none' : '1px solid #E4E4E7',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: '1.75rem',
+            }}
+          >
             <div>
-              <h3 style={{ fontSize: '1.35rem', fontWeight: 500, color: 'var(--ink-dark)', margin: '0 0 0.65rem' }}>
-                {s.title}
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.74rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.06em',
+                  color: '#D12216',
+                  marginBottom: '0.75rem',
+                }}
+              >
+                {w.daysTag}
+              </div>
+
+              <h3
+                style={{
+                  fontSize: 'clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem)',
+                  fontWeight: 700,
+                  color: '#09090B',
+                  margin: '0 0 1.25rem',
+                  letterSpacing: '-0.025em',
+                }}
+              >
+                {w.title}
               </h3>
-              <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: 1.65, color: 'var(--ink-dark-muted)' }}>
-                {s.desc}
-              </p>
+
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem' }}>
+                {w.items.map((item) => (
+                  <li
+                    key={item}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '0.6rem',
+                      fontSize: '0.93rem',
+                      lineHeight: 1.55,
+                      color: '#27272A',
+                    }}
+                  >
+                    <span aria-hidden="true" style={{ color: '#E52B1E', fontWeight: 700, lineHeight: 1.4 }}>
+                      ■
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div
+              style={{
+                paddingTop: '1rem',
+                borderTop: '1px solid #E4E4E7',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                letterSpacing: '0.08em',
+                color: '#52525B',
+              }}
+            >
+              {w.gate}
             </div>
           </article>
         ))}
@@ -96,19 +251,36 @@ const Process = () => (
     </div>
 
     <style>{`
+      .process-rail-nodes,
       .process-editorial-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: clamp(1.5rem, 3vw, 2.25rem);
       }
       @media (max-width: 1024px) {
+        .process-rail-band {
+          display: none;
+        }
         .process-editorial-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+          border-top: 1px solid #E4E4E7;
+        }
+        .process-week-col {
+          border-left: none !important;
+          border-bottom: 1px solid #E4E4E7;
+          padding-left: 0 !important;
+        }
+        .process-week-col:nth-child(even) {
+          border-left: 1px solid #E4E4E7 !important;
+          padding-left: 1.5rem !important;
         }
       }
-      @media (max-width: 600px) {
+      @media (max-width: 640px) {
         .process-editorial-grid {
           grid-template-columns: 1fr;
+        }
+        .process-week-col:nth-child(even) {
+          border-left: none !important;
+          padding-left: 0 !important;
         }
       }
     `}</style>

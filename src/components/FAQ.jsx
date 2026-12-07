@@ -25,7 +25,7 @@ const faqData = [
   {
     question: 'How does your pricing work?',
     answer:
-      'Transparent fixed monthly retainers or project scopes for branding, shoots, and websites — your ad budget goes directly into your own Meta and Google accounts with zero hidden markups.',
+      'Transparent fixed monthly retainers or project scopes for branding, shoots, and websites — your ad budget goes directly into your own Meta and Google accounts with 0% commission or hidden markups.',
   },
 ];
 
@@ -33,25 +33,40 @@ const FAQ = () => {
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <section id="faq" className="band-light section-standard">
+    <section id="faq" className="band-zinc section-standard" style={{ borderBottom: '1px solid #E4E4E7' }}>
       <div className="container">
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            paddingBottom: '1rem',
+            marginBottom: 'clamp(1.75rem, 3vw, 2.5rem)',
+            borderBottom: '1px solid #D4D4D8',
+          }}
+        >
+          <span className="bracket-label" style={{ color: '#D12216' }}>
+            [07 · Questions]
+          </span>
+          <span className="swiss-corner-tri" aria-hidden="true" />
+        </div>
+
         <div className="faq-editorial-split">
           <div>
-            <span className="section-label">Questions</span>
-            <h2 className="editorial-h2" style={{ marginBottom: '1.25rem' }}>
-              Before we <span className="serif-italic text-accent">begin.</span>
+            <h2 className="editorial-h2" style={{ marginBottom: '1.25rem', color: '#09090B' }}>
+              Before We <span style={{ color: '#E52B1E' }}>Begin.</span>
             </h2>
-            <p className="section-subcopy" style={{ margin: 0 }}>
-              Clear timelines, transparent billing, and direct communication.
+            <p className="section-subcopy" style={{ margin: 0, color: '#52525B' }}>
+              Clear timelines, transparent billing, and direct studio communication.
             </p>
           </div>
 
-          <div style={{ borderTop: '1px solid var(--bone-rule-strong)' }}>
+          <div style={{ borderTop: '1px solid #09090B' }}>
             {faqData.map((item, idx) => {
               const isOpen = openIdx === idx;
               const panelId = `faq-panel-${idx}`;
               return (
-                <div key={item.question} style={{ borderBottom: '1px solid var(--bone-rule)' }}>
+                <div key={item.question} style={{ borderBottom: '1px solid #D4D4D8' }}>
                   <h3 style={{ margin: 0 }}>
                     <button
                       type="button"
@@ -60,7 +75,7 @@ const FAQ = () => {
                       onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                       style={{
                         width: '100%',
-                        padding: '1.5rem 0',
+                        padding: '1.4rem 0',
                         background: 'transparent',
                         border: 'none',
                         display: 'flex',
@@ -70,9 +85,9 @@ const FAQ = () => {
                         textAlign: 'left',
                         cursor: 'pointer',
                         fontFamily: 'var(--font-display)',
-                        fontSize: 'clamp(1.1rem, 1.6vw, 1.35rem)',
-                        fontWeight: 500,
-                        color: isOpen ? 'var(--accent-on-light)' : 'var(--ink-dark)',
+                        fontSize: 'clamp(1.08rem, 1.5vw, 1.3rem)',
+                        fontWeight: 600,
+                        color: isOpen ? '#D12216' : '#09090B',
                         transition: 'color 0.2s ease',
                       }}
                     >
@@ -82,7 +97,7 @@ const FAQ = () => {
                         aria-hidden="true"
                         style={{
                           flexShrink: 0,
-                          color: isOpen ? 'var(--accent-on-light)' : 'var(--ink-dark-muted)',
+                          color: isOpen ? '#D12216' : '#52525B',
                           transform: isOpen ? 'rotate(45deg)' : 'rotate(0)',
                           transition: 'transform 0.25s ease',
                         }}
@@ -100,7 +115,7 @@ const FAQ = () => {
                     }}
                   >
                     <div style={{ overflow: 'hidden' }}>
-                      <p style={{ margin: '0 0 1.5rem', color: 'var(--ink-dark-muted)', fontSize: '0.98rem', lineHeight: 1.68, maxWidth: '62ch' }}>
+                      <p style={{ margin: '0 0 1.45rem', color: '#27272A', fontSize: '0.97rem', lineHeight: 1.66, maxWidth: '62ch' }}>
                         {item.answer}
                       </p>
                     </div>

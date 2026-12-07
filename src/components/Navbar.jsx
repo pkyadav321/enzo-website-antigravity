@@ -48,19 +48,19 @@ const Navbar = () => {
     <header>
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Primary Navigation">
         <div className="navbar-logo">
-          <Link to="/" onClick={closeAll} aria-label="The Enzo Media Home">
+          <Link to="/" onClick={closeAll} aria-label="The Enzo Media Home" style={{ display: 'inline-flex', alignItems: 'center' }}>
             <img
-              src="/images/logodarktheme/logo.webp"
+              src="/images/logolighttheme/logo.png"
               alt="The Enzo Media"
-              width="55"
-              height="34"
+              width="72"
+              height="36"
               fetchPriority="high"
-              style={{ height: '32px', width: '52px', objectFit: 'contain' }}
+              style={{ height: '34px', width: 'auto', objectFit: 'contain' }}
             />
           </Link>
         </div>
 
-        {/* Bare Editorial Desktop Nav */}
+        {/* Crisp Swiss Pure-White Desktop Nav */}
         <div className="navbar-links">
           <Link to="/gallery" className={location.pathname === '/gallery' ? 'active-link' : ''}>
             Work
@@ -97,15 +97,21 @@ const Navbar = () => {
                 className="nav-dropdown-item"
                 role="menuitem"
                 onClick={closeAll}
-                style={{ color: 'var(--ink-light)', borderBottom: '1px solid var(--obsidian-rule)', marginBottom: '0.25rem', paddingBottom: '0.65rem' }}
+                style={{
+                  color: '#09090B',
+                  fontWeight: 600,
+                  borderBottom: '1px solid #E4E4E7',
+                  marginBottom: '0.25rem',
+                  paddingBottom: '0.65rem',
+                }}
               >
                 <span>All 10 Capabilities</span>
-                <span>↗</span>
+                <span style={{ color: '#D12216' }}>↗</span>
               </Link>
               {servicesList.map((s) => (
                 <Link key={s.id} to={s.path} className="nav-dropdown-item" role="menuitem" onClick={closeAll}>
                   <span>{s.title}</span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', opacity: 0.7 }}>{s.num}</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', opacity: 0.65 }}>{s.num}</span>
                 </Link>
               ))}
             </div>
@@ -119,7 +125,7 @@ const Navbar = () => {
           </Link>
         </div>
 
-        {/* Minimal Underlined Editorial Action */}
+        {/* Sharp 0px Obsidian Action Button */}
         <div className="nav-actions">
           <Link to="/#contact" className="navbar-cta hide-mobile">
             Start a project ↗
@@ -167,8 +173,8 @@ const Navbar = () => {
             </button>
 
             {isServicesOpen && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', paddingLeft: '0.75rem', paddingBlock: '0.5rem', borderBottom: '1px solid var(--obsidian-rule)' }}>
-                <Link to="/services" className="nav-dropdown-item" onClick={closeAll} style={{ color: 'var(--ink-light)' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', paddingLeft: '0.75rem', paddingBlock: '0.5rem', borderBottom: '1px solid #E4E4E7' }}>
+                <Link to="/services" className="nav-dropdown-item" onClick={closeAll} style={{ color: '#09090B', fontWeight: 600 }}>
                   All 10 Capabilities ↗
                 </Link>
                 {servicesList.map((s) => (
@@ -186,7 +192,13 @@ const Navbar = () => {
           <Link
             to="/#contact"
             className="btn-primary"
-            style={{ marginTop: '2rem', width: '100%' }}
+            style={{
+              marginTop: '2rem',
+              width: '100%',
+              backgroundColor: '#09090B',
+              borderColor: '#09090B',
+              color: '#FFFFFF',
+            }}
             onClick={closeAll}
           >
             Start a project ↗

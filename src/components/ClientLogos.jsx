@@ -14,14 +14,28 @@ const ClientLogos = () => (
     aria-label="Selected Client Partners"
     className="band-dark"
     style={{
-      paddingBlock: 'clamp(2.5rem, 4vw, 3.75rem)',
+      paddingBlock: 'clamp(2.25rem, 3.8vw, 3.5rem)',
+      borderTop: '1px solid var(--obsidian-rule)',
       borderBottom: '1px solid var(--obsidian-rule)',
     }}
   >
     <div className="container">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-        <span className="eyebrow">Selected Partners</span>
-        <span className="eyebrow">Education · Jewellery · Real Estate · Retail · Agro</span>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: '1.75rem',
+          flexWrap: 'wrap',
+          gap: '0.5rem',
+        }}
+      >
+        <span className="bracket-label" style={{ color: 'var(--accent-on-dark)' }}>
+          [Selected Partners]
+        </span>
+        <span className="bracket-label" style={{ color: 'var(--ink-light-muted)' }}>
+          Education · Jewellery · Real Estate · Retail · Agro
+        </span>
       </div>
 
       {/* Zero boxed cards — logos breathe directly on obsidian canvas */}
@@ -34,7 +48,7 @@ const ClientLogos = () => (
             left: 0,
             width: '64px',
             height: '100%',
-            background: 'linear-gradient(to right, var(--obsidian), transparent)',
+            background: 'linear-gradient(to right, #09090B, transparent)',
             zIndex: 2,
             pointerEvents: 'none',
           }}
@@ -47,7 +61,7 @@ const ClientLogos = () => (
             right: 0,
             width: '64px',
             height: '100%',
-            background: 'linear-gradient(to left, var(--obsidian), transparent)',
+            background: 'linear-gradient(to left, #09090B, transparent)',
             zIndex: 2,
             pointerEvents: 'none',
           }}
@@ -67,7 +81,7 @@ const ClientLogos = () => (
                 height: '44px',
                 width: '126px',
                 objectFit: 'contain',
-                opacity: 0.88,
+                opacity: 0.9,
                 flexShrink: 0,
               }}
             />

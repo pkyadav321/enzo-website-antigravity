@@ -67,7 +67,7 @@ const PopupModal = () => {
         position: 'fixed',
         inset: 0,
         zIndex: 2000,
-        backgroundColor: 'rgba(10, 10, 9, 0.82)',
+        backgroundColor: 'rgba(9, 9, 11, 0.84)',
         backdropFilter: 'blur(6px)',
         display: 'flex',
         alignItems: 'center',
@@ -81,74 +81,87 @@ const PopupModal = () => {
           position: 'relative',
           width: '100%',
           maxWidth: '460px',
-          backgroundColor: 'var(--obsidian)',
-          border: '1px solid var(--obsidian-rule-strong)',
-          padding: '2.25rem',
+          backgroundColor: '#09090B',
+          border: '1px solid rgba(255, 255, 255, 0.22)',
+          color: '#FFFFFF',
         }}
       >
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          aria-label="Close audit dialog"
+        {/* Top Signature Luminous Accent Header */}
+        <div
+          className="luminous-zone"
           style={{
-            position: 'absolute',
-            top: '1.15rem',
-            right: '1.15rem',
-            width: '36px',
-            height: '36px',
-            backgroundColor: 'transparent',
-            border: '1px solid var(--obsidian-rule-strong)',
-            color: 'var(--ink-light)',
-            display: 'inline-flex',
+            padding: '0.85rem 1.5rem',
+            display: 'flex',
+            justifyContent: 'space-between',
             alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.14)',
           }}
         >
-          <X size={18} />
-        </button>
+          <span className="bracket-label" style={{ color: '#FFFFFF', fontSize: '0.72rem' }}>
+            [Before You Go]
+          </span>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close audit dialog"
+            style={{
+              width: '32px',
+              height: '32px',
+              backgroundColor: 'rgba(9, 9, 11, 0.5)',
+              border: '1px solid rgba(255, 255, 255, 0.35)',
+              color: '#FFFFFF',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+            }}
+          >
+            <X size={16} />
+          </button>
+        </div>
 
-        {isSubmitted ? (
-          <div style={{ padding: '1.5rem 0' }}>
-            <CheckCircle2 size={36} color="#FF5626" style={{ marginBottom: '1rem' }} />
-            <h3 id="audit-modal-title" style={{ fontSize: '1.5rem', margin: '0 0 0.5rem' }}>
-              Request Received.
-            </h3>
-            <p className="section-subcopy" style={{ margin: 0 }}>
-              We will review your brand and send your audit within 24 hours.
-            </p>
-          </div>
-        ) : (
-          <>
-            <span className="section-label">Before you go</span>
-            <h3 id="audit-modal-title" style={{ fontSize: '1.85rem', lineHeight: 1.08, margin: '0 0 0.75rem' }}>
-              Want a free 30-min <span className="serif-italic text-accent">brand audit?</span>
-            </h3>
-            <p className="section-subcopy" style={{ fontSize: '0.94rem', margin: '0 0 1.5rem' }}>
-              We will pinpoint where your website, ads, or local search presence is leaving leads on the table.
-            </p>
+        <div style={{ padding: '2rem 1.75rem' }}>
+          {isSubmitted ? (
+            <div style={{ padding: '1rem 0' }}>
+              <CheckCircle2 size={36} color="#FF5938" style={{ marginBottom: '1rem' }} />
+              <h3 id="audit-modal-title" style={{ fontSize: '1.5rem', color: '#FFFFFF', margin: '0 0 0.5rem' }}>
+                Request Received.
+              </h3>
+              <p className="section-subcopy" style={{ margin: 0 }}>
+                We will review your brand and send your audit within 24 hours.
+              </p>
+            </div>
+          ) : (
+            <>
+              <h3 id="audit-modal-title" style={{ fontSize: '1.85rem', fontWeight: 700, lineHeight: 1.08, color: '#FFFFFF', margin: '0 0 0.75rem' }}>
+                Want a Free 30-Min <span style={{ color: '#FF5938' }}>Brand Audit?</span>
+              </h3>
+              <p className="section-subcopy" style={{ fontSize: '0.94rem', margin: '0 0 1.5rem' }}>
+                We will pinpoint where your website, ads, or local search presence is leaving leads on the table.
+              </p>
 
-            <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '1rem' }}>
-              <input type="hidden" name="_captcha" value="false" />
-              <input type="hidden" name="_subject" value="Exit-Intent Audit Request — EnZo Media" />
+              <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '1rem' }}>
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_subject" value="Exit-Intent Audit Request — EnZo Media" />
 
-              <input type="text" name="name" autoComplete="name" required placeholder="Full Name" aria-label="Full Name" className="editorial-input" />
-              <input type="email" name="email" autoComplete="email" required placeholder="Work Email" aria-label="Work Email" className="editorial-input" />
-              <input type="tel" name="phone" autoComplete="tel" inputMode="tel" required placeholder="Phone / WhatsApp" aria-label="Phone Number" className="editorial-input" />
+                <input type="text" name="name" autoComplete="name" required placeholder="Full Name" aria-label="Full Name" className="editorial-input" />
+                <input type="email" name="email" autoComplete="email" required placeholder="Work Email" aria-label="Work Email" className="editorial-input" />
+                <input type="tel" name="phone" autoComplete="tel" inputMode="tel" required placeholder="Phone / WhatsApp" aria-label="Phone Number" className="editorial-input" />
 
-              {errorMsg && (
-                <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#FCA5A5', fontSize: '0.86rem' }}>
-                  <AlertCircle size={16} />
-                  <span>{errorMsg}</span>
-                </div>
-              )}
+                {errorMsg && (
+                  <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#FCA5A5', fontSize: '0.86rem' }}>
+                    <AlertCircle size={16} />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
 
-              <button type="submit" disabled={isSubmitting} className="btn-primary" style={{ width: '100%', marginTop: '0.5rem' }}>
-                {isSubmitting ? 'Submitting…' : 'Send My Free Audit ↗'}
-              </button>
-            </form>
-          </>
-        )}
+                <button type="submit" disabled={isSubmitting} className="btn-primary" style={{ width: '100%', marginTop: '0.5rem' }}>
+                  {isSubmitting ? 'Submitting…' : 'Send My Free Audit ↗'}
+                </button>
+              </form>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

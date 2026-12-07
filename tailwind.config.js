@@ -4,17 +4,18 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans:    ["Instrument Sans", "system-ui", "-apple-system", "sans-serif"],
-        heading: ["Instrument Sans", "system-ui", "sans-serif"],
-        serif:   ["Instrument Serif", "Georgia", "serif"],
-        mono:    ["JetBrains Mono", "ui-monospace", "monospace"],
+        sans:    ["Plus Jakarta Sans", "system-ui", "-apple-system", "sans-serif"],
+        heading: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+        serif:   ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+        mono:    ["Space Grotesk", "ui-sans-serif", "sans-serif"],
       },
       colors: {
-        obsidian: "#0A0A09",
-        bone: "#F2EFE9",
-        stone: "#E6E2D8",
-        ink: "#111110",
-        primary: "#FF5626",
+        obsidian: "#09090B",
+        vermilion: "#E52B1E",
+        zincSurface: "#F4F4F5",
+        white: "#FFFFFF",
+        ink: "#09090B",
+        primary: "#E52B1E",
       },
     },
   },

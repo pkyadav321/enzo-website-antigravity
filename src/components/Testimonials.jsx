@@ -24,24 +24,41 @@ const quotes = [
 ];
 
 const Testimonials = () => (
-  <section id="testimonials" className="band-light section-standard" style={{ borderBottom: '1px solid var(--bone-rule)' }}>
+  <section id="testimonials" className="band-light section-standard" style={{ borderBottom: '1px solid #E4E4E7' }}>
     <div className="container">
-      <div style={{ marginBottom: 'clamp(2.5rem, 4.5vw, 4rem)' }}>
-        <span className="section-label">Client Voices</span>
-        <h2 className="editorial-h2">
-          In their <span className="serif-italic text-accent">own words.</span>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          paddingBottom: '1rem',
+          marginBottom: 'clamp(1.75rem, 3vw, 2.5rem)',
+          borderBottom: '1px solid #E4E4E7',
+        }}
+      >
+        <span className="bracket-label" style={{ color: '#D12216' }}>
+          [06 · Client Voices]
+        </span>
+        <span className="swiss-corner-tri" aria-hidden="true" />
+      </div>
+
+      <div style={{ marginBottom: 'clamp(2.5rem, 4.5vw, 3.75rem)' }}>
+        <h2 className="editorial-h2" style={{ color: '#09090B' }}>
+          In Their <span style={{ color: '#E52B1E' }}>Own Words.</span>
         </h2>
       </div>
 
-      {/* Pure Editorial Pull-Quotes — ZERO 5-Star SaaS Cards, ZERO Colored Letter Avatars */}
+      {/* Crisp Swiss Typographic Pull-Quotes — Zero Serif, Zero 5-Star SaaS Cards */}
       <div className="quotes-editorial-grid">
         {quotes.map((q, idx) => (
           <figure
             key={q.name}
             style={{
               margin: 0,
-              padding: '2rem 1.75rem 2rem 0',
-              borderTop: '1px solid var(--bone-rule-strong)',
+              padding: '2rem 1.5rem 2rem 1.5rem',
+              borderTop: '1px solid #D4D4D8',
+              borderLeft: '3px solid #E52B1E',
+              backgroundColor: '#FAFAFB',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -51,26 +68,38 @@ const Testimonials = () => (
             <blockquote
               style={{
                 margin: 0,
-                fontFamily: 'var(--font-serif)',
-                fontSize: 'clamp(1.35rem, 1.1rem + 1vw, 1.8rem)',
-                lineHeight: 1.32,
-                color: 'var(--ink-dark)',
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(1.18rem, 1.05rem + 0.65vw, 1.48rem)',
+                fontWeight: 500,
+                letterSpacing: '-0.02em',
+                lineHeight: 1.42,
+                color: '#09090B',
               }}
             >
               “{q.quote}”
             </blockquote>
 
-            <figcaption style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem', flexWrap: 'wrap' }}>
+            <figcaption
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'baseline',
+                gap: '1rem',
+                flexWrap: 'wrap',
+                paddingTop: '1rem',
+                borderTop: '1px solid #E4E4E7',
+              }}
+            >
               <div>
-                <div style={{ fontWeight: 600, fontSize: '0.96rem', color: 'var(--ink-dark)' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#09090B' }}>
                   {q.name}
                 </div>
-                <div style={{ fontSize: '0.86rem', color: 'var(--ink-dark-muted)', marginTop: '0.15rem' }}>
+                <div style={{ fontSize: '0.84rem', color: '#52525B', marginTop: '0.15rem' }}>
                   {q.role}
                 </div>
               </div>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--ink-dark-muted)' }}>
-                0{idx + 1}
+              <span className="tabular-nums" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', fontWeight: 600, color: '#D12216' }}>
+                [0{idx + 1}]
               </span>
             </figcaption>
           </figure>
@@ -82,7 +111,7 @@ const Testimonials = () => (
       .quotes-editorial-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(1.75rem, 4vw, 3.5rem);
+        gap: clamp(1.5rem, 3vw, 2.5rem);
       }
       @media (max-width: 820px) {
         .quotes-editorial-grid {

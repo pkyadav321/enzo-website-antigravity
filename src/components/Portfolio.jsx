@@ -371,10 +371,10 @@ const Portfolio = () => {
   return (
     <section
       id="portfolio"
-      className="cinema-portfolio-section"
+      className="cinema-portfolio-section swiss-grid-dark"
       aria-label="Selected Work Cinema Showcase"
       style={{
-        backgroundColor: '#070706',
+        backgroundColor: '#09090B',
         color: 'var(--ink-light)',
         position: 'relative',
         overflow: 'hidden',
@@ -385,7 +385,7 @@ const Portfolio = () => {
       <motion.div
         aria-hidden="true"
         animate={{
-          background: `radial-gradient(ellipse 56% 52% at 50% 48%, ${current.ambientGlow}, rgba(7, 7, 6, 0) 74%)`,
+          background: `radial-gradient(ellipse 56% 52% at 50% 48%, ${current.ambientGlow}, rgba(9, 9, 11, 0) 74%)`,
         }}
         transition={{ duration: 0.75, ease: EASE_CINEMA }}
         style={{
@@ -402,12 +402,12 @@ const Portfolio = () => {
         <div className="cinema-top-rail">
           <div className="cinema-top-meta-row">
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.65rem' }}>
-              <span className="eyebrow" style={{ color: 'var(--ink-light-muted)' }}>
-                Selected Work
+              <span className="bracket-label" style={{ color: 'var(--accent-on-dark)' }}>
+                [01 · Selected Work]
               </span>
               <span
-                className="tabular-nums serif-italic"
-                style={{ fontSize: '1.3rem', color: 'var(--ink-light)', lineHeight: 1 }}
+                className="tabular-nums"
+                style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.2rem', color: 'var(--ink-light)', lineHeight: 1 }}
               >
                 {current.num}
               </span>
@@ -448,7 +448,7 @@ const Portfolio = () => {
                         right: 0,
                         bottom: -1,
                         height: '2px',
-                        backgroundColor: 'var(--accent-on-dark)',
+                        backgroundColor: '#E52B1E',
                       }}
                       transition={{ duration: 0.32, ease: EASE_CINEMA }}
                     />
@@ -458,10 +458,13 @@ const Portfolio = () => {
             })}
           </nav>
 
-          <Link to="/gallery" className="link-underline cinema-archive-desktop">
-            Full Archive (30+)
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
+          <div className="cinema-archive-desktop">
+            <Link to="/gallery" className="link-underline">
+              Full Archive (30+)
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+            <span className="swiss-corner-tri is-light" aria-hidden="true" />
+          </div>
         </div>
 
         {/* LAYER 2: Center Interactive 3D Depth Stage + Dynamic-Fit Kinetic Ghost Wordmark */}
@@ -817,10 +820,10 @@ const Portfolio = () => {
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: current.accent }}>
                     {current.sector} · {current.city} · {current.year}
                   </span>
-                  <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(1.5rem, 2.1vw, 2rem)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.1, color: 'var(--ink-light)' }}>
+                  <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(1.5rem, 2.1vw, 2rem)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.08, color: 'var(--ink-light)' }}>
                     {current.client}
                   </h3>
-                  <div style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: '1.1rem', color: 'var(--ink-light)' }}>
+                  <div style={{ fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: '1.05rem', color: '#E4E4E7' }}>
                     {activeShot.label}
                   </div>
                   <p style={{ margin: 0, fontSize: '0.9rem', lineHeight: 1.6, color: 'var(--ink-light-muted)' }}>
@@ -888,13 +891,13 @@ const Portfolio = () => {
 
       <style>{`
         .cinema-theater-frame {
-          min-height: 100svh;
-          padding-top: 5.25rem;
-          padding-bottom: 1.5rem;
+          min-height: calc(100svh - 76px);
+          padding-top: clamp(1.35rem, 2.4vh, 2rem);
+          padding-bottom: clamp(1.15rem, 2vh, 1.6rem);
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          gap: clamp(0.75rem, 1.6vh, 1.35rem);
+          gap: clamp(0.75rem, 1.5vh, 1.25rem);
         }
         .cinema-top-rail {
           display: flex;
@@ -913,6 +916,11 @@ const Portfolio = () => {
         }
         .cinema-archive-mobile {
           display: none;
+        }
+        .cinema-archive-desktop {
+          display: flex;
+          align-items: center;
+          gap: 1.15rem;
         }
         .cinema-brand-tabs {
           display: flex;
@@ -966,11 +974,11 @@ const Portfolio = () => {
         }
         .cinema-ghost-word {
           font-family: var(--font-display);
-          font-weight: 600;
+          font-weight: 700;
           line-height: 0.9;
           white-space: nowrap;
-          color: rgba(242, 239, 233, 0.036);
-          -webkit-text-stroke: 1px rgba(242, 239, 233, 0.14);
+          color: rgba(255, 255, 255, 0.03);
+          -webkit-text-stroke: 1px rgba(255, 255, 255, 0.13);
         }
         .cinema-perspective-wrap {
           perspective: 1400px;
@@ -984,8 +992,8 @@ const Portfolio = () => {
         }
         .cinema-hero-card {
           position: relative;
-          height: min(465px, calc(100svh - 265px));
-          min-height: 290px;
+          height: min(445px, calc(100svh - 295px));
+          min-height: 280px;
           aspect-ratio: 4 / 5;
           padding: 0;
           border: 1px solid rgba(242, 239, 233, 0.16);
@@ -1141,14 +1149,14 @@ const Portfolio = () => {
         .cinema-drawer-shell {
           width: min(96vw, 1220px);
           height: min(88vh, 780px);
-          background-color: #0B0B0A;
+          background-color: #09090B;
           border: 1px solid var(--obsidian-rule-strong);
           display: grid;
           grid-template-columns: minmax(0, 1.75fr) minmax(300px, 0.95fr);
           overflow: hidden;
         }
         .cinema-drawer-canvas {
-          background-color: #070706;
+          background-color: #09090B;
           padding: clamp(1.25rem, 3vw, 2.5rem);
           display: flex;
           align-items: center;
@@ -1161,7 +1169,7 @@ const Portfolio = () => {
           display: flex;
           flex-direction: column;
           overflow-y: auto;
-          background-color: #0E0E0D;
+          background-color: #111113;
         }
         .cinema-drawer-thumbs {
           display: grid;
@@ -1216,9 +1224,9 @@ const Portfolio = () => {
         @media (max-width: 680px) {
           .cinema-theater-frame {
             min-height: auto;
-            padding-top: 5.15rem;
-            padding-bottom: 6.75rem;
-            gap: 1rem;
+            padding-top: 1.5rem;
+            padding-bottom: 5.75rem;
+            gap: 0.9rem;
           }
           .cinema-top-rail {
             padding-bottom: 0.6rem;
